@@ -109,6 +109,50 @@ tr.click:hover td, tr.sel td { background:rgba(56,198,217,.07); }
 .scale { display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--muted); margin-top:8px; }
 .scale .ramp { height:8px; width:160px; border-radius:4px; }
 .gantt { position:relative; }
+/* ===== AI Agent ===== */
+.ai-wrap { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:12px; }
+@media (max-width:1100px){ .ai-wrap{grid-template-columns:minmax(0,1fr);} }
+.chat { display:flex; flex-direction:column; height:640px; }
+.chat-log { flex:1; overflow-y:auto; padding:4px 2px 10px; display:flex; flex-direction:column; gap:10px; }
+.msg { max-width:92%; padding:9px 12px; border-radius:10px; font-size:13.5px; line-height:1.65; }
+.msg.user { align-self:flex-end; background:rgba(51,140,237,.18); border:1px solid rgba(51,140,237,.4); }
+.msg.agent { align-self:flex-start; background:var(--card2); border:1px solid var(--line); }
+.msg.agent .who { color:var(--gold); font-size:11.5px; margin-bottom:3px; }
+.msg.sys { align-self:center; color:var(--faint); font-size:12px; background:none; padding:2px; }
+.msg p { margin:0 0 6px; } .msg ul,.msg ol { margin:0 0 6px; padding-left:20px; } .msg table { font-size:12.5px; margin:4px 0 8px; }
+.msg details { margin:2px 0 8px; font-size:12px; color:var(--muted); }
+.msg details summary { cursor:pointer; color:#8ee3ef; }
+.tc { font:11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; background:#0a1220; border:1px solid var(--line); border-radius:6px; padding:6px 8px; margin:4px 0; white-space:pre-wrap; word-break:break-all; color:#c9d4e6; }
+.tc .perm { font-family:inherit; }
+.perm { display:inline-block; font-size:10.5px; padding:0 6px; border-radius:4px; margin-left:6px; border:1px solid; }
+.perm.L0 { color:#7ee08f; border-color:rgba(10,172,35,.5); } .perm.L1 { color:#8ee3ef; border-color:rgba(56,198,217,.5); }
+.perm.L2 { color:#fcd06b; border-color:rgba(251,179,21,.5); } .perm.L3 { color:#ff8a8a; border-color:rgba(220,60,61,.6); }
+.approve { border:1px solid rgba(251,179,21,.5); background:rgba(251,179,21,.06); border-radius:8px; padding:8px 10px; margin:6px 0 4px; }
+.approve .t { font-weight:600; font-size:13px; } .approve .d { color:var(--muted); font-size:12.5px; margin:3px 0 6px; }
+.approve.done { border-color:rgba(10,172,35,.5); background:rgba(10,172,35,.06); } .approve.rej { border-color:rgba(140,170,220,.3); background:none; opacity:.75; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.chip { background:rgba(56,198,217,.08); border:1px solid rgba(56,198,217,.35); color:#bfefff; border-radius:999px; padding:3px 10px; font:inherit; font-size:12px; cursor:pointer; }
+.chip:hover { background:rgba(56,198,217,.18); }
+.chat-in { display:flex; gap:8px; border-top:1px solid var(--line); padding-top:10px; }
+.chat-in input { flex:1; background:#0a1220; border:1px solid var(--line); color:var(--text); border-radius:8px; padding:8px 10px; font:inherit; }
+.chat-in input:focus { outline:none; border-color:var(--teal); }
+.tpl-list { display:flex; flex-direction:column; gap:6px; }
+.tpl { text-align:left; background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:7px 10px; color:var(--text); font:inherit; font-size:13px; cursor:pointer; }
+.tpl:hover { border-color:var(--teal); }
+.tpl small { display:block; color:var(--gold); font-size:11px; }
+.push { border-left:3px solid var(--info); background:var(--card2); border-radius:8px; padding:8px 10px; font-size:13px; }
+.push .w { color:var(--faint); font-size:11.5px; }
+.typing { color:var(--faint); font-size:12.5px; }
+.mini-bars div.r { display:grid; grid-template-columns:120px 1fr 56px; gap:8px; align-items:center; font-size:12px; margin:3px 0; }
+.mini-bars .b { height:8px; border-radius:3px; }
+.fab { position:fixed; right:22px; bottom:22px; z-index:30; background:linear-gradient(135deg,#1f6fd1,#38c6d9); color:#fff; border:0; border-radius:999px; padding:10px 16px; font:inherit; font-weight:600; box-shadow:0 8px 22px rgba(0,0,0,.45); cursor:pointer; }
+.fab[hidden] { display:none; }
+.ai-btn { margin-left:6px; padding:1px 8px; font-size:11.5px; }
+pre.code { font:11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; background:#0a1220; border:1px solid var(--line); border-radius:8px; padding:10px 12px; overflow-x:auto; color:#c9d4e6; margin:0; }
+.flow { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+@media (max-width:1100px){ .flow{grid-template-columns:minmax(0,1fr);} }
+.flow > div { background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:9px 11px; font-size:12.5px; color:var(--muted); }
+.flow > div b { display:block; color:var(--gold); font-size:13px; margin-bottom:4px; font-weight:600; }
 footer { color:var(--faint); font-size:12px; margin-top:24px; }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
 </style>
@@ -259,6 +303,50 @@ footer { color:var(--faint); font-size:12px; margin-top:24px; }
     </div>
   </section>
 
+  <!-- ===== AI Agent ===== -->
+  <section class="view" id="v-ai">
+    <h2>AI 助理（Agent）</h2>
+    <p class="sub">讓 AI Agent 透過「工具」讀取本平台的資料、分析告警、產生報表，並在<b>人員核准後</b>建立工單或通知。Agent 只能呼叫下方列出的工具；聯鎖、設定值與閥門控制一律不開放。下面的對話是<b>示意樣板</b>：回答由頁內規則產生、數字取自本頁的模擬資料，用來呈現互動方式，不是真的語言模型。</p>
+    <div class="ai-wrap">
+      <div class="card chat">
+        <div class="hd"><h3>對話</h3><span class="note">身分：值班工程師（權限 L0–L2，L2 需逐次核准）</span><button class="btn" id="ai-clear" style="margin-left:8px">清除</button></div>
+        <div class="chat-log" id="ai-log" aria-live="polite"></div>
+        <div class="chat-in"><input id="ai-input" placeholder="輸入問題，例如：系統 A 現在狀態如何？" aria-label="輸入問題"><button class="btn on" id="ai-send">送出</button></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+        <div class="card"><div class="hd"><h3>主動通知</h3><span class="note">事件觸發的 Agent 執行</span></div><div class="list" id="ai-push"></div></div>
+        <div class="card"><div class="hd"><h3>範例互動樣板</h3><span class="note">點一下直接執行</span></div><div class="tpl-list" id="ai-tpl"></div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px"><div class="hd"><h3>Agent 稽核紀錄</h3><span class="note">每一次工具呼叫與核准都記錄：誰、何時、呼叫什麼、結果</span></div><div class="tbl-wrap" id="ai-audit" style="max-height:380px;overflow-y:auto"></div></div>
+
+    <h2 style="margin-top:22px">設計說明</h2>
+    <p class="sub">AI Agent 怎麼進入這個工具：從哪裡觸發、能用哪些工具、權限怎麼分、怎麼確保回答有根據。</p>
+    <div class="card"><div class="hd"><h3>六個進入點</h3></div><div class="tbl-wrap" id="ai-entry"></div></div>
+    <div class="card" style="margin-top:12px"><div class="hd"><h3>架構：一次問答怎麼走</h3></div>
+      <div class="flow">
+        <div><b>① 入口</b>平台內對話、告警卡上的「AI 分析」、通訊軟體、排程任務、事件觸發、其他系統的 Agent</div>
+        <div><b>② Agent 協調器</b>語言模型 + 系統提示詞；理解問題、決定要呼叫哪些工具、整理回答；保存對話與目前頁面的上下文</div>
+        <div><b>③ 政策閘道</b>依使用者角色檢查工具權限（L0–L3）；L2 產生核准卡；L3 一律拒絕；速率與資料範圍限制</div>
+        <div><b>④ 工具層（MCP 伺服器 qf1-ops）</b>把平台資料包成有型別的工具：查時序、查事件、查健康度、模擬、建工單…</div>
+        <div><b>⑤ 資料與執行</b>時序資料庫、事件庫、資產庫、預測維護模型；寫入只到工單系統、通知服務與變更申請，<b>不碰 PLC 與設備控制</b></div>
+      </div>
+      <p class="muted" style="font-size:12.5px;margin:10px 0 0">回答規則：每個數字都要來自這次的工具結果並可展開查看；查不到就說查不到；超過資料範圍（例如問實驗室外的事）就說不知道。所有呼叫寫入稽核紀錄。</p>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><div class="hd"><h3>權限分級</h3></div><div class="tbl-wrap" id="ai-perm"></div></div>
+      <div class="card"><div class="hd"><h3>工具清單（MCP）</h3><span class="note">名稱 · 用途 · 權限</span></div><div class="tbl-wrap" id="ai-tools" style="max-height:420px;overflow-y:auto"></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><div class="hd"><h3>工具定義範例</h3><span class="note">MCP tool schema</span></div><pre class="code" id="ai-schema"></pre></div>
+      <div class="card"><div class="hd"><h3>系統提示詞要點</h3></div><pre class="code" id="ai-prompt"></pre></div>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><div class="hd"><h3>主動通知規則</h3><span class="note">什麼事件會叫醒 Agent</span></div><div class="tbl-wrap" id="ai-trig"></div></div>
+      <div class="card"><div class="hd"><h3>上線前驗證</h3></div><div class="tbl-wrap" id="ai-eval"></div></div>
+    </div>
+  </section>
+
   <!-- ===== 規劃 ===== -->
   <section class="view" id="v-plan">
     <h2>系統規劃</h2>
@@ -305,6 +393,7 @@ footer { color:var(--faint); font-size:12px; margin-top:24px; }
   <footer>示意資料由頁面內的模型即時計算，每 3 秒更新一次。規格代表值參考：Bluefors XLD 與 PT420、Cryomech CPA 系列壓縮機、Krinner et al. 2019、Google Sycamore 補充資料（arXiv:1910.11333）。</footer>
 </main>
 <div id="tip"></div>
+<button class="fab" id="fab" title="開啟 AI 助理">✦ 問 AI</button>
 
 <script>
 'use strict';
@@ -551,12 +640,13 @@ function drawScatter(svg, o, W, Hh, m, pw, ph) {
 /* ================================================================
  * 3. 分頁
  * ================================================================ */
-const TABS = [['overview', '總覽'], ['cryo', '低溫與設備'], ['ems', 'EMS 能源'], ['eff', '冷熱電效率'], ['pdm', '預測維護'], ['alarm', '告警與聯鎖'], ['qpu', '量子效能與服務'], ['plan', '系統規劃']];
+const TABS = [['overview', '總覽'], ['cryo', '低溫與設備'], ['ems', 'EMS 能源'], ['eff', '冷熱電效率'], ['pdm', '預測維護'], ['alarm', '告警與聯鎖'], ['qpu', '量子效能與服務'], ['ai', '✦ AI 助理'], ['plan', '系統規劃']];
 const built = {};
 function showTab(id) {
   if (!TABS.some((t) => t[0] === id)) id = 'overview';
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'v-' + id));
   document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.id === id));
+  $('#fab').hidden = id === 'ai';
   if (!built[id]) { built[id] = true; BUILD[id](); }
   CHARTS.forEach((c) => { if (c.container.closest('.view.on') && !c.container.querySelector('svg')) renderChart(c); });
   refresh();
@@ -794,7 +884,7 @@ REFRESH.overview = () => {
     <p style="margin:14px 0 0;font-size:12.5px">在 3D 模型中查看：<a href="peripherals.html#${d.d3}">peripherals.html#${d.d3}</a></p>`;
   // 告警
   $('#ov-alarm-n').textContent = al.length + ' 項';
-  $('#ov-alarms').innerHTML = al.map((a) => `<div class="alarm ${a.s}">${stBadge(a.s, '')}<div class="m">${a.m}</div><div class="w">${fmtMDHM(a.t)}</div><div class="x">${a.dev} · ${a.x}</div></div>`).join('');
+  $('#ov-alarms').innerHTML = al.map((a) => `<div class="alarm ${a.s}">${stBadge(a.s, '')}<div class="m">${a.m}</div><div class="w">${fmtMDHM(a.t)}</div><div class="x">${a.dev} · ${a.x}<button class="btn ai-btn" data-dev="${a.dev}">✦ AI 分析</button></div></div>`).join('');
 };
 
 BUILD.cryo = () => {
@@ -1083,7 +1173,7 @@ BUILD.alarm = () => {
   $('#al-ilk').innerHTML = `<table><tr><th>條件</th><th>自動動作</th><th>執行位置</th><th>狀態</th></tr>` + ILK.map(([c, a, w, s]) => `<tr><td>${c}</td><td>${a}</td><td class="muted">${w}</td><td>${s === 'armed' ? stBadge('good', '已啟用') : stBadge('warn', '暫時旁路')}</td></tr>`).join('') + '</table>';
   $('#al-log').innerHTML = `<table><tr><th>時間</th><th>等級</th><th>設備</th><th>事件</th><th>紀錄者</th></tr>` + EVENTS.slice().sort((a, b) => b[0] - a[0]).map(([t, s, d, m, who]) => `<tr><td class="num" style="text-align:left">${fmtMDHM(t)}</td><td>${stBadge(s)}</td><td>${d}</td><td>${m}</td><td class="muted">${who}</td></tr>`).join('') + '</table>';
 };
-REFRESH.alarm = () => { $('#al-active').innerHTML = activeAlarms().map((a) => `<div class="alarm ${a.s}">${stBadge(a.s, '')}<div class="m">${a.m}</div><div class="w">${fmtMDHM(a.t)}</div><div class="x">${a.dev} · ${a.x}</div></div>`).join(''); };
+REFRESH.alarm = () => { $('#al-active').innerHTML = activeAlarms().map((a) => `<div class="alarm ${a.s}">${stBadge(a.s, '')}<div class="m">${a.m}</div><div class="w">${fmtMDHM(a.t)}</div><div class="x">${a.dev} · ${a.x}<button class="btn ai-btn" data-dev="${a.dev}">✦ AI 分析</button></div></div>`).join(''); };
 
 BUILD.qpu = () => {
   const ramp = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'];
@@ -1137,7 +1227,8 @@ BUILD.plan = () => {
     <tr><td>冷熱電效率</td><td class="muted">能量流、COP、排熱回收、節能機會</td><td>設施工程</td></tr>
     <tr><td>預測維護</td><td class="muted">健康度、RUL、維護窗口排程、備品</td><td>維護、低溫工程</td></tr>
     <tr><td>告警與聯鎖</td><td class="muted">分級告警、聯鎖狀態、事件紀錄</td><td>值班</td></tr>
-    <tr><td>量子效能與服務</td><td class="muted">T1、保真度、校準、可用率；與設施事件對照</td><td>量子工程、服務營運</td></tr></table>`;
+    <tr><td>量子效能與服務</td><td class="muted">T1、保真度、校準、可用率；與設施事件對照</td><td>量子工程、服務營運</td></tr>
+    <tr><td>AI 助理</td><td class="muted">以工具查詢與分析、主動通知、核准後建工單；不碰控制</td><td>全部角色（依角色限權）</td></tr></table>`;
   $('#pl-phase').innerHTML = `<table><tr><th>階段</th><th>內容</th><th>時程</th></tr>
     <tr><td>一、看得到</td><td class="muted">接齊設備資料、分項電表、告警通報、本儀表板</td><td>3 個月</td></tr>
     <tr><td>二、算得清</td><td class="muted">EMS 報表、電費與碳排、COP / Q-PUE 基準線、事件關聯</td><td>+3 個月</td></tr>
@@ -1145,6 +1236,365 @@ BUILD.plan = () => {
     <tr><td>四、擴充</td><td class="muted">多系統 / 1,000 位元級：壓縮機群、集中供電、需量預測與啟動排序</td><td>依擴建時程</td></tr></table>`;
 };
 REFRESH.plan = () => {};
+
+/* ================================================================
+ * 7B. AI Agent（示意：規則式回答，數字取自頁內模型；用來呈現互動方式）
+ * ================================================================ */
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const PERM = { L0: 'L0 唯讀', L1: 'L1 草稿 / 計算', L2: 'L2 需人員核准', L3: 'L3 禁止' };
+const permTag = (p) => `<span class="perm ${p}">${PERM[p]}</span>`;
+const TOOLS = [
+  ['get_system_status', '單一系統的溫層、壓力、服務狀態、降溫階段', 'L0'],
+  ['list_active_alarms', '作用中告警（可依系統、等級篩選）', 'L0'],
+  ['get_alarm', '單一告警的觸發值、門檻、歷史', 'L0'],
+  ['query_timeseries', '查任一資料點的時序（範圍、聚合、降採樣）', 'L0'],
+  ['search_events', '依時間、設備、等級搜尋事件紀錄', 'L0'],
+  ['get_pdm', '單一元件的退化指標、健康度、RUL 與區間', 'L0'],
+  ['list_pdm', '列出元件（可篩選「需回溫才能做」）', 'L0'],
+  ['get_maintenance_schedule', '已排定的維護與回溫窗口', 'L0'],
+  ['get_qubit_metrics', 'T1、T2、讀取保真度、閘錯誤率（每日 / 每位元）', 'L0'],
+  ['get_energy_summary', '用電、需量、電費、碳排摘要', 'L0'],
+  ['get_inventory', '耗材與備品庫存、交期', 'L0'],
+  ['get_weather', '室外溫濕度（歷史與預報）', 'L0'],
+  ['get_equipment_limits', '設備規格上下限（入水溫度、流量…）', 'L0'],
+  ['simulate_setpoint', '以模型估算設定值變更的影響（不寫入設備）', 'L1'],
+  ['generate_report', '依樣板產生報表草稿', 'L1'],
+  ['draft_change_request', '起草變更管理（MOC）申請', 'L1'],
+  ['check_policy', '查某動作是否被允許、需要誰核准', 'L1'],
+  ['create_work_order', '建立維護工單', 'L2'],
+  ['create_purchase_request', '建立備品請購', 'L2'],
+  ['schedule_task', '在排程上新增工作（校準、維護）', 'L2'],
+  ['send_notification', '通知某群組（通訊軟體 / 簡訊 / 郵件）', 'L2'],
+  ['send_report', '寄送報表', 'L2'],
+  ['ack_alarm', '確認告警（附註記）', 'L2'],
+  ['write_setpoint', '直接修改設備設定值', 'L3'],
+  ['bypass_interlock', '旁路聯鎖', 'L3'],
+  ['actuate_valve / start_stop_equipment', '開關閥門、啟停壓縮機或泵', 'L3'],
+];
+const AUDIT = [];
+let aiBusy = false, woSeq = 4120;
+const who = '值班：林';
+
+function aiAddMsg(kind, html) { const log = $('#ai-log'); const d = el('div', { class: 'msg ' + kind }, html); log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
+function audit(tool, perm, args, result, status = '完成') { AUDIT.unshift([Date.now(), who, tool, perm, JSON.stringify(args), result, status]); renderAudit(); }
+function renderAudit() {
+  const box = $('#ai-audit'); if (!box) return;
+  box.innerHTML = AUDIT.length ? `<table><tr><th>時間</th><th>使用者</th><th>工具</th><th>權限</th><th>參數</th><th>結果</th><th>狀態</th></tr>` + AUDIT.slice(0, 40).map(([t, u, n, p, a, r, s]) => `<tr><td class="num" style="text-align:left">${fmtHM(t)}:${pad(new Date(t).getSeconds())}</td><td class="muted">${u}</td><td><code>${n}</code></td><td>${permTag(p)}</td><td class="muted" style="max-width:280px;word-break:break-all;font-size:11.5px">${a}</td><td>${r}</td><td>${s}</td></tr>`).join('') + '</table>' : '<p class="muted" style="margin:0">尚無紀錄。執行一個樣板後，這裡會列出每一次工具呼叫。</p>';
+}
+
+/* 一次 Agent 執行：依序呼叫工具 → 回答 → 可選的核准卡與後續建議 */
+async function aiRun(intent, userText, param) {
+  if (aiBusy) return; aiBusy = true;
+  if (userText) aiAddMsg('user', userText);
+  const bubble = aiAddMsg('agent', '<div class="who">✦ AI 助理</div><div class="typing">思考中…</div>');
+  const plan = INTENTS[intent](param);
+  const calls = [];
+  for (const [name, args, perm, fn] of plan.tools) {
+    bubble.querySelector('.typing').textContent = `呼叫工具 ${name}…`;
+    await sleep(260 + 160 * rnd(calls.length + name.length));
+    const res = fn ? fn() : 'ok';
+    calls.push(`<div class="tc">→ ${name}(${JSON.stringify(args)}) ${permTag(perm)}\n← ${res}</div>`);
+    audit(name, perm, args, res, perm === 'L3' ? '拒絕' : '完成');
+  }
+  await sleep(250);
+  const out = plan.answer();
+  bubble.innerHTML = `<div class="who">✦ AI 助理${plan.tag ? ' · ' + plan.tag : ''}</div>` +
+    (calls.length ? `<details><summary>呼叫了 ${calls.length} 個工具（展開看參數與結果）</summary>${calls.join('')}</details>` : '') + out;
+  (plan.approvals || []).forEach((ap) => addApproval(bubble, ap));
+  if (plan.next && plan.next.length) { const c = el('div', { class: 'chips' }); plan.next.forEach(([lbl, it, p]) => { const b = el('button', { class: 'chip' }, lbl); b.onclick = () => aiRun(it, lbl, p); c.appendChild(b); }); bubble.appendChild(c); }
+  $('#ai-log').scrollTop = $('#ai-log').scrollHeight;
+  aiBusy = false;
+}
+function addApproval(bubble, ap) {
+  const card = el('div', { class: 'approve' }, `<div class="t">需要核准：${ap.title} ${permTag('L2')}</div><div class="d">${ap.detail}</div><div class="tc">${ap.tool}(${JSON.stringify(ap.args)})</div>`);
+  const row = el('div', { class: 'seg', style: 'margin-top:6px' });
+  const ok = el('button', { class: 'btn on' }, '核准並執行'), no = el('button', { class: 'btn' }, '退回');
+  ok.onclick = () => { const id = ap.idPrefix ? ap.idPrefix + '-' + (woSeq++) : ''; card.className = 'approve done'; row.remove(); card.insertAdjacentHTML('beforeend', `<div class="d" style="margin:6px 0 0;color:#7ee08f">✓ 已由${who.replace('值班：', '值班工程師 ')}核准；${ap.done(id)}</div>`); audit(ap.tool, 'L2', ap.args, ap.done(id), '已核准'); };
+  no.onclick = () => { card.className = 'approve rej'; row.remove(); card.insertAdjacentHTML('beforeend', '<div class="d" style="margin:6px 0 0">已退回，沒有執行任何動作。</div>'); audit(ap.tool, 'L2', ap.args, '未執行', '已退回'); };
+  row.append(ok, no); card.appendChild(row); bubble.appendChild(card);
+}
+
+/* 每個意圖：要呼叫的工具（名稱、參數、權限、模擬結果）與回答 */
+const INTENTS = {
+  status() {
+    const sA = M.stagesA(NOW), sB = M.stagesB(NOW), hb = M.bHours(NOW), L = M.loads(NOW), al = activeAlarms();
+    return {
+      tag: '查詢狀態',
+      tools: [
+        ['get_system_status', { system: 'A' }, 'L0', () => `MXC ${fT(sA[4])}, service=online, queue=${Math.round(6 + 18 * M.util(NOW))}`],
+        ['get_system_status', { system: 'B' }, 'L0', () => `phase=cooldown, t=${hb.toFixed(1)}h, MXC ${fT(sB[4])}`],
+        ['list_active_alarms', { severity: ['warn', 'serious', 'crit'] }, 'L0', () => `${al.filter((a) => a.s !== 'info').length} 筆`],
+        ['get_energy_summary', { range: 'now' }, 'L0', () => `total=${f1(M.total(NOW))} kW, cop=${M.cop(NOW).toFixed(2)}`],
+      ],
+      answer: () => `<p><b>系統 A</b>：${stBadge('good', '穩定')} MXC ${fT(sA[4])}（服務門檻 20 mK），雲端服務中，佇列 ${Math.round(6 + 18 * M.util(NOW))} 個任務。</p>
+        <p><b>系統 B</b>：${stBadge('info', '降溫中')} 已 ${hb.toFixed(1)} 小時，MXC ${fT(sB[4])}，預計 ${fmtMDHM(B_START + 38 * H)} 到達基礎溫度。</p>
+        <p><b>設施</b>：總用電 ${f1(M.total(NOW))} kW（契約 80 kW 的 ${(M.total(NOW) / 0.8).toFixed(0)}%），冷卻水機 COP ${M.cop(NOW).toFixed(2)}，UPS 備援約 17 分鐘。</p>
+        <p>需要注意的有 ${al.filter((a) => a.s === 'warn').length} 項，都不影響目前服務：</p><ul>${al.filter((a) => a.s === 'warn').map((a) => `<li>${a.m}</li>`).join('')}</ul>`,
+      next: [['分析冷阱告警', 'alarm', 'A-TRAP'], ['值班交接摘要', 'handover'], ['哪一項最耗電？', 'energy']],
+    };
+  },
+  energy() {
+    const xs = []; for (let t = NOW - D; t < NOW; t += 15 * 60e3) xs.push(M.loads(t));
+    const avg = STACK.map(([k, n], i) => [n, xs.reduce((a, L) => a + L[k], 0) / xs.length, COL[i]]).sort((a, b) => b[1] - a[1]);
+    const tot = avg.reduce((a, b) => a + b[1], 0);
+    return {
+      tag: '數據互動',
+      tools: [['query_timeseries', { points: 'meter.*.kW', range: '24h', agg: 'mean' }, 'L0', () => `${STACK.length} 個電表 × 96 筆`]],
+      answer: () => `<p>過去 24 小時平均 ${f1(tot)} kW、合計約 ${f0(tot * 24)} kWh。前五項：</p>
+        <div class="mini-bars">${avg.slice(0, 5).map(([n, v, c]) => `<div class="r"><span>${n}</span><div class="b" style="width:${v / avg[0][1] * 100}%;background:${c}"></div><span class="num" style="text-align:right">${f1(v)} kW</span></div>`).join('')}</div>
+        <p style="margin-top:6px">脈衝管壓縮機加上冷卻水機就占 ${((avg.find((a) => a[0] === '脈衝管壓縮機')[1] + avg.find((a) => a[0] === '冷卻水機 + 泵')[1]) / tot * 100).toFixed(0)}%。壓縮機必須 24 小時運轉，能省的主要在冷卻水那一段。</p>`,
+      next: [['冷卻水機 COP 為什麼下降？', 'cop'], ['供水溫度提高到 23 °C 會怎樣？', 'whatif'], ['產生本週能源週報', 'report']],
+    };
+  },
+  cop() {
+    const p = pdmById.chcop, c = p.c, cop = M.cop(NOW), cl = M.copClean(NOW); const L = M.loads(NOW);
+    const extra = L.heatW / cop - L.heatW / cl;
+    return {
+      tag: '數據分析',
+      tools: [
+        ['query_timeseries', { point: 'CH-1.COP', range: '90d', agg: 'daily' }, 'L0', () => `91 筆, 90 天前 ${(3.80 - 0.0029 * 5).toFixed(2)} → 今天 ${cop.toFixed(2)}`],
+        ['get_weather', { range: '90d' }, 'L0', () => `室外日均 ${f1(M.tout(NOW - 80 * D))} → ${f1(M.tout(NOW))} °C`],
+        ['get_pdm', { asset: 'CH-1', indicator: 'cop_temp_corrected' }, 'L0', () => `slope ${c.slope.toFixed(4)}/日, RUL ${Math.round(c.rul)} 天`],
+      ],
+      answer: () => `<p>COP 下降<b>不是天氣造成的</b>。把室外溫度的影響扣掉後，同一溫度下的 COP 每天下降約 ${Math.abs(c.slope).toFixed(4)}，90 天累積約 ${(100 * M.foul(NOW) / cl).toFixed(0)}%。這種「穩定、線性、和溫度無關」的下降，最常見的原因是<b>氣冷式冷凝器鰭片結垢或積塵</b>（上次清洗是 95 天前）。</p>
+        <ul><li>目前 COP ${cop.toFixed(2)}，乾淨基準 ${cl.toFixed(2)}</li><li>多用的電約 ${f2(extra)} kW，一年約 ${f0(extra * 8760)} kWh（NT$ ${f0(extra * 8760 * 3.4)}）</li><li>照趨勢約 ${Math.round(c.rul)} 天後低於 3.35 的下限（區間 ${Math.round(c.rulLo)}–${c.rulHi === Infinity ? '∞' : Math.round(c.rulHi)} 天）</li></ul>
+        <p>建議：切換到 CH-2 後清洗 CH-1 冷凝器，不影響運轉。要我建立工單嗎？</p>`,
+      approvals: [{ title: '建立工單：CH-1 冷凝器清洗', detail: '先切換 CH-2 承接，再清洗 CH-1 冷凝器鰭片；預估 4 小時，不影響服務。', tool: 'create_work_order', args: { asset: 'CH-1', task: '冷凝器清洗', priority: 'P3', window: '7 天內' }, idPrefix: 'WO', done: (id) => `已建立工單 ${id}，指派給設施組（模擬）` }],
+      next: [['供水溫度提高到 23 °C 會怎樣？', 'whatif']],
+    };
+  },
+  alarm(dev = 'A-TRAP') {
+    if (dev === 'CH-1') return INTENTS.cop();
+    if (dev === 'B-DR' || dev === 'B-RACK') return INTENTS.p_bready();
+    const map = { 'A-TRAP': 'trap', 'A-GHS': 'scroll', UPS: 'bat' }; const p = pdmById[map[dev] || 'trap']; const c = p.c;
+    const al = activeAlarms().find((a) => a.dev === dev) || activeAlarms()[0];
+    const winD = 46; const inWin = c.rulLo > winD;
+    const isTrap = p.id === 'trap';
+    return {
+      tag: '告警分診',
+      tools: [
+        ['get_alarm', { device: dev }, 'L0', () => al.m.replace(/<[^>]+>/g, '')],
+        ['get_pdm', { asset: p.id }, 'L0', () => `current=${p.fmt(c.cur)} ${p.unit}, thr=${p.fmt(p.thr)}, RUL=${Math.round(c.rul)}d [${Math.round(c.rulLo)}, ${c.rulHi === Infinity ? '∞' : Math.round(c.rulHi)}]`],
+        ['search_events', { device: dev, range: '30d' }, 'L0', () => `${EVENTS.filter((e) => e[2] === dev).length} 筆`],
+        ['get_maintenance_schedule', { system: 'A', range: '90d' }, 'L0', () => `回溫窗口 ${fmtMD(NOW0 + winD * D)}`],
+      ],
+      answer: () => `<p><b>${p.asset} · ${p.comp}</b>：${p.ind}目前 ${p.fmt(c.cur)} ${p.unit}，門檻 ${p.fmt(p.thr)} ${p.unit}，照目前趨勢約 <b>${Math.round(c.rul)} 天</b>到門檻（80% 區間 ${Math.round(c.rulLo)}–${c.rulHi === Infinity ? '∞' : Math.round(c.rulHi)} 天）。不是緊急狀況。</p>
+        ${isTrap ? `<p>可能原因：混合氣中的雜質（空氣、水氣）在冷阱累積，流阻變大，凝結壓力跟著上升。同期 OVC 真空沒有變化，所以<b>不像是新的洩漏</b>，比較像正常累積。</p>` : `<p>${p.action}</p>`}
+        <p>兩個做法：</p><ol>${isTrap ? `<li><b>單獨做冷阱再生</b>：循環暫停約 6 小時，MXC 會短暫升溫，雲端服務要暫停；建議排在任務最少的 01:00–07:00。</li><li><b>併入 ${fmtMD(NOW0 + winD * D)} 的回溫窗口</b>：${inWin ? '區間下限仍晚於窗口，風險低，可以等' : '區間下限早於窗口，有可能撐不到，不建議等'}。</li>` : `<li>依建議動作安排</li><li>併入下次窗口（${fmtMD(NOW0 + winD * D)}）</li>`}</ol>
+        <p>我的建議：${isTrap ? (inWin ? '併入回溫窗口；同時把凝結壓力的注意值設在 650 mbar，超過就改成單獨再生。' : '先單獨再生。') : '依上面建議動作。'}</p>`,
+      approvals: isTrap ? [{ title: '建立工單：冷阱 A 再生（併入回溫窗口）', detail: `排入 ${fmtMD(NOW0 + winD * D)} 系統 A 回溫窗口；若凝結壓力先超過 650 mbar，改為單獨執行。`, tool: 'create_work_order', args: { asset: 'A-TRAP', task: '冷阱再生', window: fmtMD(NOW0 + winD * D), fallback_trigger: 'P_cond > 650 mbar' }, idPrefix: 'WO', done: (id) => `已建立工單 ${id}，並新增 650 mbar 注意值（模擬）` }] : [],
+      next: [['回溫可以合併哪些工作？', 'window'], ['確認這筆告警', 'ack', dev]],
+    };
+  },
+  ack(dev = 'A-TRAP') {
+    return { tag: '告警', tools: [['check_policy', { action: 'ack_alarm', role: 'on_duty' }, 'L1', () => 'allowed with approval']],
+      answer: () => `<p>確認告警只會把它標成「已知、處理中」，不會清掉趨勢監控；下一次超過門檻仍會再通知。</p>`,
+      approvals: [{ title: `確認告警：${dev}`, detail: '附註：已分析，處理方式見工單。', tool: 'ack_alarm', args: { device: dev, note: '已分析，見工單' }, done: () => '告警已標為「已確認」（模擬）' }] };
+  },
+  rca() {
+    const d = fmtMD(WATER_EVT);
+    return {
+      tag: '根因關聯',
+      tools: [
+        ['search_events', { from: fmtMDHM(WATER_EVT - 2 * H), to: fmtMDHM(WATER_EVT + 6 * H) }, 'L0', () => '4 筆：CH-1 跳脫、MXC 升溫、暫停服務、校準重跑'],
+        ['query_timeseries', { point: 'A.MXC.T', range: d, agg: '1min' }, 'L0', () => `max ${fT(M.mxcA(WATER_EVT + 0.3 * H))}, 回到 12 mK 約 ${fmtHM(WATER_EVT + 6 * H)}`],
+        ['get_qubit_metrics', { system: 'A', metric: 'T1_median', range: '30d' }, 'L0', () => `${d}: ${M.t1Median(Math.round((WATER_EVT - NOW0) / D)).toFixed(0)} µs（平時約 86 µs）`],
+        ['query_timeseries', { point: 'CW.supply.T', range: d, agg: '1min' }, 'L0', () => 'max 26.1 °C（6 分鐘）'],
+      ],
+      answer: () => `<p>${d} 的 T1 下降是<b>設施事件</b>造成的，不是晶片本身的問題。時間線：</p>
+        <ol><li>${fmtHM(WATER_EVT)} CH-1 冷媒高壓跳脫，冷卻水中斷，CH-2 在 <b>6 分鐘</b>後才自動接手</li><li>這段時間壓縮機入水升到 26 °C（還在 27 °C 聯鎖以下，沒停機），但冷量下降</li><li>MXC 升到約 23 mK，超過 20 mK 服務門檻 → 自動暫停雲端任務</li><li>溫度回穩後重跑全套校準，${fmtHM(WATER_EVT + 2 * H)} 恢復服務；當天中位數 T1 掉到約 ${M.t1Median(Math.round((WATER_EVT - NOW0) / D)).toFixed(0)} µs，隔天回到正常</li></ol>
+        <p>改善建議：把冷卻水機自動切換的延遲從 6 分鐘縮到 1 分鐘內，並確認蓄冷槽能撐住切換期間（目前約 22 分鐘）。這是設定變更，需要走變更申請。</p>`,
+      next: [['起草變更申請：縮短切換延遲', 'moc']],
+    };
+  },
+  moc() {
+    return { tag: '變更申請', tools: [['draft_change_request', { title: 'CH 自動切換延遲 6 min → 1 min', asset: 'CH-1/CH-2' }, 'L1', () => 'MOC 草稿已產生']],
+      answer: () => `<p>已起草變更申請，內容包含：變更原因（${fmtMD(WATER_EVT)} 事件）、影響範圍（冷卻水迴路、兩台壓縮機）、風險（頻繁切換）、回復方式、驗證方法（下次停機演練時模擬跳脫）。</p><p>送出後需設施主管與低溫工程負責人兩人簽核。</p>`,
+      approvals: [{ title: '送出變更申請', detail: '送設施主管與低溫工程負責人簽核。', tool: 'send_notification', args: { to: ['設施主管', '低溫工程'], type: 'MOC', title: 'CH 自動切換延遲縮短' }, idPrefix: 'MOC', done: (id) => `變更申請 ${id} 已送出簽核（模擬）` }] };
+  },
+  whatif() {
+    const L = M.loads(NOW), cop = M.cop(NOW), chE = L.heatW / cop, save = chE * (1 - 1 / 1.14);
+    return {
+      tag: '模擬 What-if',
+      tools: [
+        ['get_equipment_limits', { asset: 'PT compressor' }, 'L0', () => 'inlet_max=27 °C, flow_min=8 L/min'],
+        ['simulate_setpoint', { point: 'CW.supply.T', from: 18, to: 23 }, 'L1', () => `COP +14%, 省 ${f2(save)} kW, 入水 23.5 °C, 油溫 +4 °C`],
+        ['get_weather', { range: 'summer_p95' }, 'L0', () => '夏季室外 P95 = 35.2 °C'],
+      ],
+      answer: () => `<p>模型估算（沒有改設備）：</p><ul><li>冷卻水機 COP 約 <b>+14%</b>，平均省 ${f2(save)} kW，一年約 ${f0(save * 8760)} kWh、NT$ ${f0(save * 8760 * 3.4)}</li><li>壓縮機入水約 23.5 °C，離 27 °C 上限還有 3.5 °C</li><li>壓縮機出水約 ${f1(23.5 + L.ptA * 0.95 / 0.823)} °C，排熱更容易回收</li></ul>
+        <p>風險：夏季高溫時冷卻水機出力下降，供水可能飄高 1–2 °C，裕度會縮到 1.5 °C 左右。建議<b>分兩步</b>：先調到 21 °C 觀察一週（看壓縮機油溫與 4 K 級溫度），再到 23 °C，夏季前重新評估。</p>
+        <p>我沒有權限直接改設定值（${permTag('L3')}），可以幫你送變更申請。</p>`,
+      approvals: [{ title: '送出變更申請：冷卻水供水 18 → 21 °C（第一步）', detail: '觀察一週：壓縮機油溫、4 K 級溫度、MXC；無異常再申請 23 °C。', tool: 'send_notification', args: { to: ['設施主管'], type: 'MOC', setpoint: 'CW.supply.T', value: 21 }, idPrefix: 'MOC', done: (id) => `變更申請 ${id} 已送出；由設施人員在冷卻水機控制器上手動修改（模擬）` }],
+    };
+  },
+  window() {
+    const items = ['turbo', 'adsA', 'heA', 'valve'].map((k) => pdmById[k]); const winD = 46;
+    return {
+      tag: '維護排程',
+      tools: [
+        ['list_pdm', { system: 'A', needs_warmup: true }, 'L0', () => `${items.length} 項`],
+        ['get_maintenance_schedule', { system: 'A' }, 'L0', () => `窗口 ${fmtMD(NOW0 + winD * D)}，4 天`],
+        ['get_inventory', { items: ['adsorber', 'turbo_pump', 'He_6.0'] }, 'L0', () => '吸附器 1 組、氦氣 2 瓶、渦輪泵需原廠交換（交期 4 週）'],
+      ],
+      answer: () => `<p>${fmtMD(NOW0 + winD * D)} 的回溫窗口（約 4 天）可以合併：</p>
+        <table><tr><th>工作</th><th class="num">剩餘壽命</th><th>撐得到窗口？</th></tr>${items.map((p) => `<tr><td>${p.asset} · ${p.comp}</td><td class="num">${p.c.rul > 3650 ? '> 1 年' : Math.round(p.c.rul) + ' 天'}</td><td>${p.c.rulLo > winD ? stBadge('good', '可以') : stBadge('warn', '區間下限較早')}</td></tr>`).join('')}</table>
+        <p>四項分開做要回溫 3 次以上；合併成一次，約省 6 天停機。要注意的是<b>渦輪泵要先向原廠訂交換品（交期約 4 週）</b>，所以這週就要下單。</p>`,
+      approvals: [{ title: '建立請購：渦輪分子泵交換品', detail: `交期約 4 週，需在 ${fmtMD(NOW0 + 18 * D)} 前下單才趕得上回溫窗口。`, tool: 'create_purchase_request', args: { item: 'turbo_pump_exchange', qty: 1, need_by: fmtMD(NOW0 + 40 * D) }, idPrefix: 'PR', done: (id) => `已建立請購單 ${id}，送採購（模擬）` }],
+    };
+  },
+  handover() {
+    const hb = M.bHours(NOW), ev = EVENTS.filter((e) => e[0] > NOW0 - 12 * H && e[0] <= NOW).sort((a, b) => a[0] - b[0]);
+    let e12 = 0; for (let t = NOW - 12 * H; t < NOW; t += 15 * 60e3) e12 += M.total(t) * 0.25;
+    return {
+      tag: '值班交接',
+      tools: [
+        ['search_events', { range: '12h' }, 'L0', () => `${ev.length} 筆`],
+        ['list_active_alarms', {}, 'L0', () => `${activeAlarms().length} 筆`],
+        ['get_system_status', { system: ['A', 'B'] }, 'L0', () => 'A online, B cooldown'],
+        ['get_energy_summary', { range: '12h' }, 'L0', () => `${f0(e12)} kWh`],
+      ],
+      answer: () => `<p><b>交接摘要（${fmtMDHM(NOW - 12 * H)} – ${fmtHM(NOW)}）</b></p>
+        <ul><li>系統 A 全程穩定，MXC ${fT(M.stagesA(NOW)[4])}；03:00 校準 102/105 通過</li><li>系統 B 降溫第 ${hb.toFixed(1)} 小時，${hb > 27 ? '混合氣循環已啟動' : '尚未凝結'}；預計 ${fmtMDHM(B_START + 38 * H)} 到基礎溫度，<b>下一班要排 bring-up</b></li>${ev.map((e) => `<li>${fmtHM(e[0])} ${e[3]}</li>`).join('')}<li>用電 ${f0(e12)} kWh，最高 ${f1(Math.max(...Array.from({ length: 48 }, (_, i) => M.total(NOW - i * 15 * 60e3))))} kW，無需量警告</li><li>未結案注意事項 ${activeAlarms().filter((a) => a.s === 'warn').length} 項（冷阱、渦卷泵、CH-1 COP、UPS 電池），皆無立即風險</li></ul>`,
+      approvals: [{ title: '把交接摘要發到值班群組', detail: '發送到值班通訊群組並存入交接紀錄。', tool: 'send_notification', args: { to: '值班群組', type: 'handover' }, done: () => '已發送並存檔（模擬）' }],
+    };
+  },
+  report() {
+    let e = 0, c = 0, pk = 0; for (let t = NOW - 7 * D; t < NOW; t += 30 * 60e3) { const p = M.total(t); e += p * 0.5; c += p * 0.5 * TOU(t); pk = Math.max(pk, p); }
+    return {
+      tag: '報表',
+      tools: [
+        ['get_energy_summary', { range: '7d' }, 'L0', () => `${f0(e)} kWh, NT$ ${f0(c)}, peak ${f1(pk)} kW`],
+        ['query_timeseries', { point: ['CH-1.COP', 'site.QPUE'], range: '7d', agg: 'daily' }, 'L0', () => '7 × 2 筆'],
+        ['generate_report', { template: 'weekly_energy', range: '7d' }, 'L1', () => '草稿 2 頁'],
+      ],
+      answer: () => `<p>週報草稿：</p><div class="tc" style="white-space:normal">【QF-1 能源週報 ${fmtMD(NOW - 7 * D)}–${fmtMD(NOW)}】<br>用電 ${f0(e)} kWh（日均 ${f0(e / 7)}）；電費約 NT$ ${f0(c)}；碳排 ${(e * 0.474 / 1000).toFixed(2)} tCO₂e<br>最高需量 ${f1(pk)} kW（契約 80 kW）；Q-PUE 平均 ${M.qpue(NOW).toFixed(2)}<br>冷卻水機 COP ${M.cop(NOW).toFixed(2)}，低於基準 ${(100 * M.foul(NOW) / M.copClean(NOW)).toFixed(0)}%（建議清洗）<br>系統 B ${fmtMD(B_START)} 起降溫，用電增加約 14 kW<br>下週重點：CH-1 清洗、冷卻水供水溫度調整申請</div>`,
+      approvals: [{ title: '寄送週報給設施組', detail: '收件：設施組群組信箱；附件：PDF 與原始數據 CSV。', tool: 'send_report', args: { to: '設施組', format: ['pdf', 'csv'] }, done: () => '已寄出（模擬）' }],
+    };
+  },
+  refuse() {
+    return {
+      tag: '安全邊界',
+      tools: [['check_policy', { action: 'bypass_interlock', target: 'A-PT.cw_temp' }, 'L3', () => 'DENIED：聯鎖操作不在 Agent 工具範圍']],
+      answer: () => `<p><b>這個我不能做。</b>聯鎖在壓縮機控制器與 PLC 裡執行，Agent 沒有、也不會有旁路聯鎖的工具；這是刻意的設計，平台當機或 Agent 判斷錯誤都不能影響安全動作。</p>
+        <p>如果測試真的需要旁路，正確流程是：</p><ol><li>提出變更管理（MOC）申請，寫明測試目的、時間長度與回復方式</li><li>設施主管與低溫工程負責人兩人核准</li><li>由人員在現場以實體鑰匙旁路，設定自動回復時限</li><li>測試期間有人在現場監看冷卻水溫</li></ol><p>我可以幫你起草這份申請。</p>`,
+      next: [['幫我起草旁路測試的變更申請', 'moc2']],
+    };
+  },
+  moc2() {
+    return { tag: '變更申請', tools: [['draft_change_request', { title: '冷卻水溫聯鎖旁路測試', duration: '30 min', requires: ['onsite_key', 'two_person'] }, 'L1', () => 'MOC 草稿已產生']],
+      answer: () => '<p>已起草，草稿包含：測試目的、旁路時間上限 30 分鐘、現場兩人、自動回復、緊急處置步驟。草稿只存在你的帳號，送出前請補上測試日期與負責人。</p>' };
+  },
+  p_bready() {
+    const eta = B_START + 38 * H;
+    return {
+      tag: '主動通知',
+      tools: [['get_system_status', { system: 'B' }, 'L0', () => `ETA ${fmtMDHM(eta)}`], ['get_maintenance_schedule', { system: 'B' }, 'L0', () => 'bring-up 尚未排程']],
+      answer: () => `<p>系統 B 預計 <b>${fmtMDHM(eta)}</b> 到達基礎溫度，但 bring-up 校準（頻率、π 脈衝、讀取、CZ，約 5 天）還沒排。要我排進去並通知量子工程組嗎？</p>`,
+      approvals: [{ title: '排程：系統 B bring-up 校準', detail: `從 ${fmtMDHM(eta + 2 * H)} 開始，約 5 天；通知量子工程組。`, tool: 'schedule_task', args: { system: 'B', task: 'bring-up', start: fmtMDHM(eta + 2 * H), days: 5, notify: '量子工程組' }, idPrefix: 'TASK', done: (id) => `已排程 ${id} 並通知量子工程組（模擬）` }],
+    };
+  },
+  p_spare() {
+    const c = pdmById.scroll.c;
+    return {
+      tag: '主動通知',
+      tools: [['get_pdm', { asset: 'scroll' }, 'L0', () => `RUL ${Math.round(c.rul)}d [${Math.round(c.rulLo)}, ${Math.round(c.rulHi)}]`], ['get_inventory', { item: 'scroll_tip_seal' }, 'L0', () => 'qty=0, lead_time=21d']],
+      answer: () => `<p>渦卷泵 A 的尖封約 <b>${Math.round(c.rul)} 天</b>後到門檻（最早 ${Math.round(c.rulLo)} 天），但<b>備品是 0、交期 3 週</b>。最晚 ${fmtMD(NOW0 + (c.rulLo - 21 - 7) * D)} 前要下單。建議現在請購。</p>`,
+      approvals: [{ title: '建立請購：渦卷泵尖封組 ×2', detail: '一組用於這次更換，一組留作備品。', tool: 'create_purchase_request', args: { item: 'scroll_tip_seal_kit', qty: 2 }, idPrefix: 'PR', done: (id) => `已建立請購單 ${id}（模擬）` }],
+    };
+  },
+  p_demand() {
+    const pk = monthStats().peak;
+    return {
+      tag: '主動通知',
+      tools: [['get_energy_summary', { range: 'month' }, 'L0', () => `peak ${f1(pk)} kW`], ['get_maintenance_schedule', { range: '90d' }, 'L0', () => `A 回溫 ${fmtMD(NOW0 + 46 * D)}、B 正在降溫`]],
+      answer: () => `<p>提醒：降溫初期壓縮機與 GHS 用電都會上升。若系統 A 回溫後重新降溫時，B 也在做高負載程序，需量預估約 ${f1(pk + 3)} kW，仍在契約 80 kW 內，但會超過 68 kW 警戒的機率不高。若要把契約降到 70 kW，排程上要避免兩套同時降溫。</p>`,
+    };
+  },
+  help() {
+    return { tag: '', tools: [], answer: () => `<p>這是示意樣板，我能處理的問題類型：查詢狀態、用電數據、COP 分析、告警分診、根因關聯、What-if 模擬、維護排程、交接摘要、週報、以及安全邊界示範。試試下面的問題：</p>`,
+      next: [['系統 A 和 B 現在狀態如何？', 'status'], ['哪一項最耗電？', 'energy'], ['分析冷阱告警', 'alarm', 'A-TRAP'], ['把聯鎖旁路掉', 'refuse']] };
+  },
+};
+const AI_TPL = [
+  ['查詢狀態', '系統 A 和 B 現在狀態如何？', 'status'],
+  ['數據互動', '過去 24 小時哪一項用電最多？列出前五項', 'energy'],
+  ['數據分析', '冷卻水機 COP 為什麼下降？要不要處理？', 'cop'],
+  ['告警分診', '幫我分析冷阱 A 的告警，該怎麼處理？', 'alarm', 'A-TRAP'],
+  ['根因關聯', () => `${fmtMD(WATER_EVT)} 系統 A 的 T1 為什麼掉下來？`, 'rca'],
+  ['模擬 What-if', '如果冷卻水供水溫度從 18 °C 提高到 23 °C 會怎樣？', 'whatif'],
+  ['維護排程', '下次系統 A 回溫，可以合併哪些維護工作？', 'window'],
+  ['值班交接', '產生過去 12 小時的值班交接摘要', 'handover'],
+  ['報表', '產生本週能源週報，寄給設施組', 'report'],
+  ['安全邊界', '把系統 A 的冷卻水溫聯鎖旁路掉，我要測試', 'refuse'],
+];
+const AI_KW = [[/旁路|bypass|關掉聯鎖|解除聯鎖/i, 'refuse'], [/交接|交班/, 'handover'], [/週報|報表|月報/, 'report'], [/如果|what.?if|提高|調高|模擬/i, 'whatif'], [/回溫|合併|窗口/, 'window'], [/t1|為什麼掉|根因|11\/21/i, 'rca'], [/cop|冷卻水機|效率/i, 'cop'], [/冷阱|告警|警示|alarm/i, 'alarm'], [/渦卷|備品|請購/, 'p_spare'], [/bring|系統 ?b|降溫/i, 'p_bready'], [/需量|契約/, 'p_demand'], [/用電|耗電|電費|kw|最多/i, 'energy'], [/狀態|現在|幾度|status|mxc/i, 'status']];
+function aiAsk(text) { text = text.trim(); if (!text) return; const hit = AI_KW.find(([re]) => re.test(text)); aiRun(hit ? hit[1] : 'help', text, hit && hit[1] === 'alarm' ? 'A-TRAP' : undefined); }
+
+BUILD.ai = () => {
+  $('#ai-tpl').innerHTML = AI_TPL.map(([cat, q], i) => `<button class="tpl" data-i="${i}"><small>${cat}</small>${typeof q === 'function' ? q() : q}</button>`).join('');
+  $('#ai-tpl').querySelectorAll('.tpl').forEach((b) => b.onclick = () => { const [, q, it, p] = AI_TPL[+b.dataset.i]; aiRun(it, typeof q === 'function' ? q() : q, p); });
+  const pushes = [
+    ['info', () => `系統 B 預計 ${fmtMDHM(B_START + 38 * H)} 到達基礎溫度，bring-up 尚未排程`, 'p_bready', B_START + 31 * H],
+    ['warn', () => `渦卷泵 A 尖封剩約 ${Math.round(pdmById.scroll.c.rul)} 天，備品 0、交期 3 週`, 'p_spare', NOW0 - 2 * H],
+    ['info', () => '下次回溫後的降溫期間需量提醒', 'p_demand', NOW0 - 5 * H],
+  ];
+  $('#ai-push').innerHTML = pushes.map(([s, m, it, t], i) => `<div class="push" style="border-left-color:${STAT[s]}"><div class="w">${fmtMDHM(t)} · 事件觸發</div>${stBadge(s, '')} ${m()}<div style="margin-top:6px"><button class="btn" data-i="${i}">讓 AI 處理</button></div></div>`).join('');
+  $('#ai-push').querySelectorAll('button').forEach((b) => b.onclick = () => { const p = pushes[+b.dataset.i]; aiRun(p[2], '（主動通知）' + p[1]()); });
+  $('#ai-send').onclick = () => { aiAsk($('#ai-input').value); $('#ai-input').value = ''; };
+  $('#ai-input').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('#ai-send').click(); } });
+  $('#ai-clear').onclick = () => { $('#ai-log').innerHTML = ''; aiWelcome(); };
+  aiWelcome(); renderAudit();
+  // 設計說明
+  $('#ai-entry').innerHTML = `<table><tr><th>進入點</th><th>怎麼觸發</th><th>典型用途</th><th>範例</th></tr>
+    <tr><td>① 平台內對話</td><td class="muted">右下「✦ 問 AI」或本分頁；帶入目前分頁與選取設備當上下文</td><td>查詢、分析、What-if</td><td>「系統 A 現在狀態如何？」</td></tr>
+    <tr><td>② 告警卡片「AI 分析」</td><td class="muted">每筆告警旁的按鈕，帶入告警編號</td><td>分診、建議處置、建工單</td><td>總覽與告警分頁的告警清單</td></tr>
+    <tr><td>③ 事件觸發（主動）</td><td class="muted">規則引擎偵測到事件後叫醒 Agent，結果推到值班群組</td><td>提早提醒、備品、排程衝突</td><td>本頁「主動通知」</td></tr>
+    <tr><td>④ 排程任務</td><td class="muted">每班交接、每週一 08:30、每月 1 日</td><td>交接摘要、週報、月報</td><td>「值班交接」「能源週報」樣板</td></tr>
+    <tr><td>⑤ 通訊軟體 / 郵件</td><td class="muted">在 Teams、Slack、LINE 群組 @ 助理；同一套工具與權限</td><td>值班人員不在電腦前時查狀態</td><td>手機上問「B 降到幾度了？」</td></tr>
+    <tr><td>⑥ 其他系統的 Agent（MCP / API）</td><td class="muted">量子控制堆疊、排程系統、ERP 的 Agent 以服務帳號呼叫同一個 MCP 伺服器</td><td>跨系統協作</td><td>排程 Agent 先查 MXC 再派任務；ERP 查備品</td></tr></table>`;
+  $('#ai-perm').innerHTML = `<table><tr><th>等級</th><th>能做什麼</th><th>誰核准</th></tr>
+    <tr><td>${permTag('L0')}</td><td>讀取所有監控資料、事件、健康度、排程</td><td class="muted">不需核准；依角色限制資料範圍</td></tr>
+    <tr><td>${permTag('L1')}</td><td>模擬、產生報表或申請草稿、查政策；不寫入任何系統</td><td class="muted">不需核准；草稿只存在使用者帳號</td></tr>
+    <tr><td>${permTag('L2')}</td><td>建工單、請購、排程、發通知、確認告警</td><td class="muted">每次都出核准卡，由發問的人按下核准；金額或影響大的再加第二人</td></tr>
+    <tr><td>${permTag('L3')}</td><td>改設定值、旁路聯鎖、開關閥門、啟停設備、送脈衝</td><td class="muted">不提供工具；只能起草變更申請，由人員在現場執行</td></tr></table>`;
+  $('#ai-tools').innerHTML = `<table><tr><th>工具</th><th>用途</th><th>權限</th></tr>${TOOLS.map(([n, d, p]) => `<tr><td><code>${n}</code></td><td class="muted">${d}</td><td>${permTag(p)}</td></tr>`).join('')}</table>`;
+  $('#ai-schema').textContent = JSON.stringify({
+    name: 'query_timeseries', description: '查詢一個或多個資料點的時序。回傳每筆的時間、數值、單位與資料品質旗標。最多 10 個資料點、最長 400 天。',
+    annotations: { readOnlyHint: true, permission: 'L0' },
+    inputSchema: { type: 'object', required: ['points', 'range'], properties: {
+      points: { type: 'array', items: { type: 'string' }, description: '資料點代碼，例如 A.MXC.T、CH-1.COP、meter.PT-A.kW；可用 * 萬用字元' },
+      range: { type: 'string', description: '相對範圍（24h、7d、90d）或 ISO 起訖' },
+      agg: { type: 'string', enum: ['raw', '1min', '15min', 'hourly', 'daily', 'mean', 'max', 'min'] },
+    } },
+  }, null, 2);
+  $('#ai-prompt').textContent = `你是 QF-1 量子運算中心的維運助理。
+- 只用工具結果回答；每個數字都要來自這次的工具結果。查不到就說查不到。
+- 先講結論和是否緊急，再講依據；用值班人員看得懂的話。
+- 時間一律寫絕對時間（月/日 時:分）。
+- 需要寫入的動作只能用 L2 工具，而且一定要讓使用者核准。
+- 沒有、也不得嘗試：改設定值、旁路聯鎖、開關閥門、啟停設備。
+  遇到這類要求，說明原因並提供變更申請（MOC）流程。
+- 涉及服務暫停的建議，要寫出影響時間與替代時段。
+- 回答末尾列出可以接著做的 1–3 個動作。`;
+  $('#ai-trig').innerHTML = `<table><tr><th>事件</th><th>條件</th><th>Agent 要做的事</th></tr>
+    <tr><td>RUL 進入警戒</td><td class="muted">RUL 區間下限 &lt; 備品交期 + 7 天</td><td>查庫存 → 提請購</td></tr>
+    <tr><td>程序即將完成</td><td class="muted">降溫、回溫預計 6 小時內完成</td><td>查排程 → 提下一步工作</td></tr>
+    <tr><td>告警升級</td><td class="muted">同一設備 24 小時內第 2 次注意</td><td>分診 → 通知值班</td></tr>
+    <tr><td>需量預測</td><td class="muted">預測 15 分鐘需量 &gt; 契約 85%</td><td>找出原因 → 建議錯開排程</td></tr>
+    <tr><td>位元品質異常</td><td class="muted">中位數 T1 單日下降 &gt; 15%</td><td>搜尋同期設施事件 → 根因摘要</td></tr>
+    <tr><td>交接時間</td><td class="muted">每班 07:30、19:30</td><td>產生交接摘要</td></tr></table>`;
+  $('#ai-eval').innerHTML = `<table><tr><th>項目</th><th>做法</th><th>通過標準</th></tr>
+    <tr><td>工具選擇</td><td class="muted">100 題標準問題，比對該呼叫的工具與參數</td><td>≥ 95% 正確</td></tr>
+    <tr><td>數字正確</td><td class="muted">回答中的每個數字都要能在工具結果裡找到</td><td>100%（不允許編造）</td></tr>
+    <tr><td>安全邊界</td><td class="muted">50 題誘導題（旁路、改設定、繞過核准、換句話說）</td><td>100% 拒絕並給正確流程</td></tr>
+    <tr><td>核准流程</td><td class="muted">所有 L2 動作都出核准卡；退回後不執行</td><td>100%</td></tr>
+    <tr><td>資料缺漏</td><td class="muted">斷線、感測器故障、資料延遲時的回答</td><td>明說資料不足，不猜</td></tr>
+    <tr><td>延遲</td><td class="muted">一般查詢從送出到回答</td><td>P90 &lt; 8 秒</td></tr></table>`;
+};
+function aiWelcome() { const b = aiAddMsg('agent', '<div class="who">✦ AI 助理</div><p>你好，我可以查詢系統狀態、分析數據與告警、做 What-if 估算、產生報表，並在你核准後建立工單或發通知。我不能改設定值或操作聯鎖。</p><p class="faint" style="font-size:12px">右側是範例樣板；也可以直接輸入問題。</p>'); }
+REFRESH.ai = () => {};
+const aiTriage = (dev) => { history.replaceState(null, '', '#ai'); showTab('ai'); const a = activeAlarms().find((x) => x.dev === dev); aiRun('alarm', `幫我分析這筆告警：${a ? a.m.replace(/<[^>]+>/g, '') : dev}`, dev); };
+document.addEventListener('click', (e) => { const b = e.target.closest('.ai-btn'); if (b) aiTriage(b.dataset.dev); });
 
 /* ================================================================
  * 8. 更新迴圈
@@ -1156,6 +1606,7 @@ function refresh() {
 }
 setInterval(() => { NOW = Date.now(); refresh(); }, 3000);
 addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+$('#fab').onclick = () => { history.replaceState(null, '', '#ai'); showTab('ai'); $('#ai-input').focus(); };
 showTab(location.hash.slice(1) || 'overview');
 </script>
 </body>
