@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>量子電腦機房 · 系統管理平台（示意）</title>
+<style>
+:root {
+  --bg:#070c16; --card:#0f1a2e; --card2:#13213a; --line:rgba(140,170,220,.18); --grid:rgba(140,170,220,.10);
+  --text:#e8eef8; --muted:#9fb0c8; --faint:#6f819c; --gold:#e0a54a; --teal:#38c6d9;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263;
+  --good:#0aac23; --warn:#fbb315; --serious:#f18a59; --crit:#dc3c3d; --info:#38c6d9; --off:#5b6577;
+}
+* { box-sizing:border-box; }
+html,body { margin:0; background:var(--bg); color:var(--text);
+  font:14px/1.6 "Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif; }
+a { color:#8ef0ff; }
+header.top { position:sticky; top:0; z-index:20; background:rgba(7,12,22,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+.top-row { display:flex; align-items:center; gap:16px; padding:10px 20px 6px; flex-wrap:wrap; }
+.brand { font-size:17px; font-weight:700; }
+.brand small { color:var(--gold); font-weight:400; font-size:12px; margin-left:8px; letter-spacing:.06em; }
+.top-meta { margin-left:auto; display:flex; gap:14px; color:var(--muted); font-size:12.5px; align-items:center; flex-wrap:wrap; }
+.pill { display:inline-flex; align-items:center; gap:6px; padding:2px 9px; border:1px solid var(--line); border-radius:999px; font-size:12px; color:var(--muted); }
+.dot { width:8px; height:8px; border-radius:50%; display:inline-block; flex:none; }
+nav.tabs { display:flex; gap:2px; padding:0 14px; overflow-x:auto; }
+nav.tabs button { background:none; border:0; color:var(--muted); font:inherit; padding:8px 14px 9px; cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; }
+nav.tabs button:hover { color:var(--text); }
+nav.tabs button.on { color:var(--text); border-bottom-color:var(--teal); }
+main { padding:18px 20px 60px; max-width:1480px; margin:0 auto; }
+.view { display:none; }
+.view.on { display:block; }
+.banner { background:rgba(224,165,74,.08); border:1px solid rgba(224,165,74,.35); color:#f0cf98; border-radius:8px; padding:8px 12px; font-size:12.5px; margin-bottom:14px; }
+h2 { font-size:18px; margin:4px 0 2px; }
+h3 { font-size:14.5px; margin:0 0 8px; color:var(--text); font-weight:600; }
+.sub { color:var(--muted); font-size:12.5px; margin:0 0 14px; }
+.grid { display:grid; gap:12px; }
+.g2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.g3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.g4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.g-main { grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); }
+@media (max-width:1100px){ .g4{grid-template-columns:repeat(2,minmax(0,1fr));} .g3,.g-main{grid-template-columns:minmax(0,1fr);} }
+@media (max-width:720px){ .g2,.g4{grid-template-columns:minmax(0,1fr);} }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; min-width:0; }
+.card .hd { display:flex; align-items:baseline; gap:10px; margin-bottom:8px; flex-wrap:wrap; }
+.card .hd h3 { margin:0; }
+.card .hd .note { color:var(--faint); font-size:12px; margin-left:auto; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:10px; margin-bottom:12px; }
+.kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:11px 14px 10px; }
+.kpi .k { color:var(--muted); font-size:12px; }
+.kpi .v { font-size:24px; font-weight:700; margin-top:2px; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+.kpi .v small { font-size:13px; font-weight:400; color:var(--muted); margin-left:3px; }
+.kpi .d { font-size:12px; color:var(--muted); margin-top:1px; }
+.st { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600; }
+.st i { font-style:normal; display:inline-grid; place-items:center; width:15px; height:15px; border-radius:50%; font-size:10px; color:#08111f; }
+.st.good i{background:var(--good)} .st.warn i{background:var(--warn)} .st.serious i{background:var(--serious)} .st.crit i{background:var(--crit);color:#fff} .st.info i{background:var(--info)} .st.off i{background:var(--off);color:#fff}
+.st.good{color:#7ee08f} .st.warn{color:#fcd06b} .st.serious{color:#f7ab86} .st.crit{color:#ff8a8a} .st.info{color:#8ee3ef} .st.off{color:var(--muted)}
+table { border-collapse:collapse; width:100%; font-size:13px; }
+th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:500; font-size:12px; white-space:nowrap; }
+td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+tr.click { cursor:pointer; }
+tr.click:hover td, tr.sel td { background:rgba(56,198,217,.07); }
+.tbl-wrap { overflow-x:auto; }
+.chart { position:relative; width:100%; }
+.chart svg { display:block; width:100%; overflow:visible; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; color:var(--muted); margin:0 0 6px; }
+.legend span { display:inline-flex; align-items:center; gap:6px; }
+.legend b { width:12px; height:3px; border-radius:2px; display:inline-block; }
+.legend b.sq { height:10px; width:10px; border-radius:2px; }
+#tip { position:fixed; z-index:50; pointer-events:none; background:#0b1424; border:1px solid rgba(140,170,220,.35); border-radius:8px; padding:7px 10px; font-size:12px; line-height:1.5; color:var(--text); box-shadow:0 6px 18px rgba(0,0,0,.45); display:none; min-width:120px; }
+#tip .t { color:var(--muted); margin-bottom:3px; }
+#tip .r { display:flex; align-items:center; gap:7px; justify-content:space-between; }
+#tip .r span:first-child { display:inline-flex; align-items:center; gap:6px; color:var(--muted); }
+#tip .r b { font-variant-numeric:tabular-nums; font-weight:600; }
+.btn { background:var(--card2); border:1px solid var(--line); color:var(--text); font:inherit; font-size:12.5px; padding:4px 10px; border-radius:6px; cursor:pointer; }
+.btn:hover { border-color:var(--teal); }
+.btn.on { border-color:var(--teal); background:rgba(56,198,217,.14); }
+.seg { display:inline-flex; gap:4px; flex-wrap:wrap; }
+.bar-in { height:6px; background:rgba(140,170,220,.15); border-radius:3px; overflow:hidden; min-width:60px; }
+.bar-in > div { height:100%; border-radius:3px; }
+.list { display:flex; flex-direction:column; gap:8px; }
+.alarm { display:grid; grid-template-columns:auto 1fr auto; gap:4px 10px; padding:8px 10px; background:var(--card2); border-radius:8px; border-left:3px solid var(--off); }
+.alarm.warn{border-left-color:var(--warn)} .alarm.serious{border-left-color:var(--serious)} .alarm.crit{border-left-color:var(--crit)} .alarm.info{border-left-color:var(--info)}
+.alarm .m { font-size:13px; }
+.alarm .w { color:var(--faint); font-size:11.5px; white-space:nowrap; }
+.alarm .x { grid-column:2 / 4; color:var(--muted); font-size:12px; }
+.plan-wrap { position:relative; }
+.plan svg { width:100%; display:block; }
+.plan .dev { cursor:pointer; }
+.plan .dev rect.body { transition:stroke .15s; }
+.plan .dev:hover rect.body, .plan .dev.sel rect.body { stroke:#8ef0ff; stroke-width:2; }
+.detail .kv { display:grid; grid-template-columns:auto 1fr; gap:3px 14px; font-size:13px; }
+.detail .kv div:nth-child(odd) { color:var(--muted); }
+.detail .kv div:nth-child(even) { text-align:right; font-variant-numeric:tabular-nums; }
+.muted { color:var(--muted); } .faint { color:var(--faint); }
+.tag { display:inline-block; font-size:11px; padding:0 6px; border-radius:4px; border:1px solid var(--line); color:var(--muted); margin-right:4px; white-space:nowrap; }
+.progress { height:8px; background:rgba(140,170,220,.15); border-radius:4px; overflow:hidden; }
+.progress > div { height:100%; background:var(--s1); border-radius:4px; }
+.arch { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; align-items:stretch; }
+@media (max-width:1100px){ .arch{grid-template-columns:minmax(0,1fr);} }
+.arch .col { background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:10px 12px; position:relative; }
+.arch .col h4 { margin:0 0 6px; font-size:13px; color:var(--gold); }
+.arch .col ul { margin:0; padding-left:16px; font-size:12.5px; color:var(--muted); }
+.arch .col ul li b { color:var(--text); font-weight:500; }
+.prose p { margin:0 0 8px; color:#d5deec; }
+.prose ul { margin:0 0 8px; padding-left:18px; color:#d5deec; }
+.heat { display:grid; gap:3px; }
+.heat div { aspect-ratio:1; border-radius:3px; cursor:default; font-size:9px; display:grid; place-items:center; color:rgba(255,255,255,.75); }
+.scale { display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--muted); margin-top:8px; }
+.scale .ramp { height:8px; width:160px; border-radius:4px; }
+.gantt { position:relative; }
+footer { color:var(--faint); font-size:12px; margin-top:24px; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <div class="brand">量子運算中心 QF-1 · 系統管理平台 <small>FACILITY OPS · EMS · PdM</small></div>
+    <div class="top-meta">
+      <span class="pill" id="hdr-site"><span class="dot" style="background:var(--good)"></span>資料更新中</span>
+      <span id="hdr-time"></span>
+      <a href="../index.html" style="font-size:12.5px">← 回整合頁</a>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="功能分頁"></nav>
+</header>
+<main>
+  <div class="banner">⚠ 本頁所有數值皆為<b>示意資料</b>：依公開規格（脈衝管、稀釋冷凍機、冷卻水機、UPS 等代表值）建立的模擬模型產生，數值彼此連動且合理，但不是任何實際機房的量測值。電價與碳排係數亦為示意。</div>
+
+  <!-- ===== 總覽 ===== -->
+  <section class="view" id="v-overview">
+    <h2>總覽</h2>
+    <p class="sub">兩套稀釋冷凍機系統：<b>系統 A</b>（105 位元，雲端服務中）、<b>系統 B</b>（20 位元測試機，降溫中）。平面圖的設備與 <a href="peripherals.html#overview">3D 周邊系統模型</a>相同，點設備看即時數值與健康度。</p>
+    <div class="kpis" id="ov-kpis"></div>
+    <div class="grid g-main">
+      <div class="card">
+        <div class="hd"><h3>機房平面圖</h3><span class="note">顏色＝狀態；點選設備</span></div>
+        <div class="legend" id="plan-legend"></div>
+        <div class="plan" id="plan"></div>
+      </div>
+      <div class="card detail" id="dev-detail"></div>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><div class="hd"><h3>過去 24 小時總用電</h3><span class="note">5 分鐘平均，kW</span></div><div class="chart" id="ov-load"></div></div>
+      <div class="card"><div class="hd"><h3>作用中告警</h3><span class="note" id="ov-alarm-n"></span></div><div class="list" id="ov-alarms"></div></div>
+    </div>
+  </section>
+
+  <!-- ===== 低溫與設備 ===== -->
+  <section class="view" id="v-cryo">
+    <h2>低溫與設備</h2>
+    <p class="sub">稀釋冷凍機各溫層、氣體處理系統（GHS）壓力與流量、脈衝管壓縮機與冷卻水。對照 3D：<a href="peripherals.html#dilution">稀釋冷凍原理</a> · <a href="peripherals.html#pulsetube">脈衝管</a> · <a href="peripherals.html#cooldown">降溫流程</a> · <a href="peripherals.html#monitor">監控與聯鎖</a></p>
+    <div class="grid g2">
+      <div class="card"><div class="hd"><h3>系統 A · 各溫層</h3><span class="st good"><i>✓</i>穩定運轉</span></div><div id="cryo-a"></div></div>
+      <div class="card"><div class="hd"><h3>系統 B · 降溫進度</h3><span class="st info"><i>↓</i>降溫中</span></div><div id="cryo-b"></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><div class="hd"><h3>系統 A · MXC 溫度（30 天）</h3><span class="note">mK</span></div><div class="chart" id="cryo-mxc"></div></div>
+      <div class="card"><div class="hd"><h3>系統 B · 降溫曲線</h3><span class="note">對數溫度軸；虛線＝預測</span></div><div class="legend" id="cryo-cool-lg"></div><div class="chart" id="cryo-cool"></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><div class="hd"><h3>GHS 與壓縮機即時值</h3></div><div class="tbl-wrap" id="cryo-ghs"></div></div>
+      <div class="card"><div class="hd"><h3>耗材與庫存</h3></div><div class="tbl-wrap" id="cryo-inv"></div></div>
+    </div>
+  </section>
+
+  <!-- ===== EMS ===== -->
+  <section class="view" id="v-ems">
+    <h2>EMS 能源管理</h2>
+    <p class="sub">分項計量（每台設備一顆多功能電表）、需量控制、時間電價成本、碳排與電力品質。對照 3D：<a href="peripherals.html#infra">機房基礎設施</a> · <a href="power1000.html">1,000 位元供電設計</a></p>
+    <div class="kpis" id="ems-kpis"></div>
+    <div class="card">
+      <div class="hd"><h3>分項用電（過去 24 小時，堆疊）</h3><span class="note">kW · 游標移入看各項</span></div>
+      <div class="legend" id="ems-stack-lg"></div>
+      <div class="chart" id="ems-stack"></div>
+    </div>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card"><div class="hd"><h3>即時用電分配</h3><span class="note">kW</span></div><div class="chart" id="ems-share"></div></div>
+      <div class="card"><div class="hd"><h3>每日用電（30 天）</h3><span class="note">kWh；淺色＝系統 B 未運轉</span></div><div class="chart" id="ems-daily"></div></div>
+      <div class="card"><div class="hd"><h3>月用電（近 12 個月）</h3><span class="note">MWh；夏季冷卻水機 COP 較低</span></div><div class="chart" id="ems-month"></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><div class="hd"><h3>需量（15 分鐘平均，本月）</h3><span class="note">kW；契約容量 80 kW</span></div><div class="chart" id="ems-demand"></div></div>
+      <div class="card"><div class="hd"><h3>UPS 與電力品質</h3></div><div id="ems-pq"></div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="hd"><h3>電費與碳排（本月至今 / 月底預估）</h3><span class="note">示意費率：半尖峰 07:30–22:30 NT$4.44/kWh、離峰 NT$1.98/kWh、基本電費 NT$223.6/kW·月；碳排係數 0.474 kgCO₂e/kWh</span></div>
+      <div class="tbl-wrap" id="ems-cost"></div>
+    </div>
+  </section>
+
+  <!-- ===== 冷熱電效率 ===== -->
+  <section class="view" id="v-eff">
+    <h2>冷熱電效率</h2>
+    <p class="sub">電怎麼變成熱、熱從哪裡離開；冷卻水機與精密空調的效率；為了在 10 mK 得到幾十 µW 冷量要付出多少電。</p>
+    <div class="kpis" id="eff-kpis"></div>
+    <div class="card">
+      <div class="hd"><h3>電 → 熱 能量流（即時）</h3><span class="note">寬度＝功率；所有用電最後都變成熱</span></div>
+      <div class="chart" id="eff-sankey"></div>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><div class="hd"><h3>冷卻水機 COP（90 天）</h3><span class="note">COP＝帶走的熱 ÷ 冷卻水機用電</span></div><div class="legend" id="eff-cop-lg"></div><div class="chart" id="eff-cop"></div></div>
+      <div class="card"><div class="hd"><h3>COP 與室外溫度</h3><span class="note">每點＝1 小時；同溫度下 COP 逐月下滑＝冷凝器結垢</span></div><div class="legend" id="eff-sc-lg"></div><div class="chart" id="eff-scatter"></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><div class="hd"><h3>低溫冷量的「電價」</h3><span class="note">系統 A：壓縮機 + GHS 用電 ÷ 該級冷量</span></div><div class="tbl-wrap" id="eff-cryo"></div></div>
+      <div class="card"><div class="hd"><h3>冷卻水迴路</h3></div><div id="eff-loop"></div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="hd"><h3>節能機會（依現況數據估算）</h3><span class="note">年節省以 NT$ 3.4/kWh 平均電價、0.474 kgCO₂e/kWh 估算</span></div>
+      <div class="tbl-wrap" id="eff-ops"></div>
+    </div>
+  </section>
+
+  <!-- ===== 預測維護 ===== -->
+  <section class="view" id="v-pdm">
+    <h2>預測維護</h2>
+    <p class="sub">每個關鍵元件一個「退化指標」：追蹤趨勢、外推到門檻得到剩餘壽命（RUL），再把需要回溫才能做的工作併入同一個維護窗口。</p>
+    <div class="kpis" id="pdm-kpis"></div>
+    <div class="card">
+      <div class="hd"><h3>資產健康度</h3><span class="note">點選一列看趨勢與預測</span></div>
+      <div class="tbl-wrap" id="pdm-table"></div>
+    </div>
+    <div class="grid g-main" style="margin-top:12px">
+      <div class="card"><div class="hd"><h3 id="pdm-ch-title"></h3><span class="note" id="pdm-ch-note"></span></div><div class="legend" id="pdm-lg"></div><div class="chart" id="pdm-chart"></div></div>
+      <div class="card detail" id="pdm-detail"></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="hd"><h3>維護排程（未來 90 天）</h3><span class="note">系統 A 計畫回溫一次，把需要回溫的工作合併</span></div>
+      <div class="chart gantt" id="pdm-gantt"></div>
+    </div>
+  </section>
+
+  <!-- ===== 告警 ===== -->
+  <section class="view" id="v-alarm">
+    <h2>告警與聯鎖</h2>
+    <p class="sub">本平台只<b>監看</b>聯鎖狀態；聯鎖本身在 GHS 控制器、壓縮機與 PLC 硬體中執行，平台當機也不影響安全動作。對照 3D：<a href="peripherals.html#monitor">監控與聯鎖</a></p>
+    <div class="grid g2">
+      <div class="card"><div class="hd"><h3>作用中告警</h3></div><div class="list" id="al-active"></div></div>
+      <div class="card"><div class="hd"><h3>聯鎖矩陣</h3></div><div class="tbl-wrap" id="al-ilk"></div></div>
+    </div>
+    <div class="card" style="margin-top:12px"><div class="hd"><h3>事件紀錄（30 天）</h3></div><div class="tbl-wrap" id="al-log"></div></div>
+  </section>
+
+  <!-- ===== 量子效能 ===== -->
+  <section class="view" id="v-qpu">
+    <h2>量子效能與服務</h2>
+    <p class="sub">把設施數據和位元品質放在一起看：11/21 冷卻水切換造成 MXC 短暫升溫，T1 同步下降，當天的校準與服務也受影響。對照 3D：<a href="transmon-3d.html">Transmon 3D</a> · <a href="peripherals.html#bringup">啟動與校準</a></p>
+    <div class="kpis" id="q-kpis"></div>
+    <div class="grid g2">
+      <div class="card"><div class="hd"><h3>系統 A · 各位元 T1</h3><span class="note">µs；最新校準</span></div><div id="q-heat"></div></div>
+      <div class="card"><div class="hd"><h3>每日中位數 T1（30 天）</h3><span class="note">µs</span></div><div class="chart" id="q-t1"></div>
+        <div class="hd" style="margin-top:10px"><h3>同期 MXC 溫度</h3><span class="note">mK；與上圖同一時間軸</span></div><div class="chart" id="q-mxc"></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><div class="hd"><h3>每日服務時間分配（14 天）</h3><span class="note">小時</span></div><div class="legend" id="q-use-lg"></div><div class="chart" id="q-use"></div></div>
+      <div class="card"><div class="hd"><h3>校準排程與狀態</h3></div><div class="tbl-wrap" id="q-cal"></div></div>
+    </div>
+  </section>
+
+  <!-- ===== 規劃 ===== -->
+  <section class="view" id="v-plan">
+    <h2>系統規劃</h2>
+    <p class="sub">這個管理工具要收哪些資料、怎麼算、給誰用、分幾期做。</p>
+    <div class="card"><div class="hd"><h3>資料架構</h3></div>
+      <div class="arch">
+        <div class="col"><h4>① 現場設備與感測</h4><ul>
+          <li><b>溫控器</b>：各溫層溫度（LAN / SCPI）</li><li><b>GHS 控制器</b>：壓力、流量、閥狀態（Modbus TCP / OPC UA）</li>
+          <li><b>脈衝管壓縮機</b>：高低壓、油溫、水溫、電流（RS-485 Modbus）</li><li><b>冷卻水機</b>（BACnet）、<b>UPS</b>（SNMP）</li>
+          <li><b>多功能電表</b>：每台設備一顆（Modbus）</li><li><b>環境</b>：溫濕度、振動、磁場、接地漏電流</li>
+          <li><b>量子控制堆疊</b>：校準結果、任務佇列（REST API）</li></ul></div>
+        <div class="col"><h4>② 邊緣閘道</h4><ul>
+          <li>協定轉換、時間戳對齊（PTP / NTP）</li><li>1 秒取樣、斷線時本地緩衝 72 小時</li>
+          <li>與聯鎖<b>隔離</b>：唯讀，不下控制命令</li><li>每系統約 1,800 個資料點</li></ul></div>
+        <div class="col"><h4>③ 資料層</h4><ul>
+          <li><b>時序資料庫</b>：原始 1 秒保存 90 天，降採樣 1 分鐘保存 10 年</li><li><b>事件庫</b>：告警、操作、工單</li>
+          <li><b>資產庫</b>：序號、運轉時數、維護紀錄、備品</li></ul></div>
+        <div class="col"><h4>④ 分析</h4><ul>
+          <li><b>EMS</b>：分項用電、需量預測、TOU 成本、碳排</li><li><b>效率</b>：COP、Q-PUE、低溫比功率</li>
+          <li><b>預測維護</b>：退化趨勢、RUL、異常偵測</li><li><b>關聯</b>：設施事件 ↔ 位元品質</li></ul></div>
+        <div class="col"><h4>⑤ 應用</h4><ul>
+          <li>本儀表板（值班、工程、主管）</li><li>告警通報：簡訊／通訊軟體，分級升級</li>
+          <li>維護工單、備品請購</li><li>月報：能源、可用率、碳排</li></ul></div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><div class="hd"><h3>關鍵指標定義</h3></div><div class="tbl-wrap" id="pl-kpi"></div></div>
+      <div class="card"><div class="hd"><h3>功能模組與使用者</h3></div><div class="tbl-wrap" id="pl-mod"></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><div class="hd"><h3>分期導入</h3></div><div class="tbl-wrap" id="pl-phase"></div></div>
+      <div class="card prose"><div class="hd"><h3>設計原則</h3></div>
+        <ul>
+          <li><b>安全不靠軟體</b>：聯鎖留在硬體與 PLC。平台只監看、提醒，不直接下控制命令。</li>
+          <li><b>量子負載幾乎是固定的</b>：壓縮機 24 小時運轉，削峰填谷空間小。節能重點在冷卻水溫、COP 與排熱回收，不在移動負載。</li>
+          <li><b>停機成本主要是時間</b>：回溫加降溫要 2–4 天，所以預測維護的價值在於<b>合併維護窗口</b>，不在單一零件省多少錢。</li>
+          <li><b>設施資料要和位元品質對得上</b>：同一時間軸、同一個事件編號，才查得出 T1 為什麼掉。</li>
+          <li><b>可擴充到 1,000 位元</b>：設施用電約 80–320 kW、壓縮機群 3–5 台以上（見 <a href="power1000.html">1,000 位元供電設計</a>），資料點與分項計量要能線性擴充。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>示意資料由頁面內的模型即時計算，每 3 秒更新一次。規格代表值參考：Bluefors XLD 與 PT420、Cryomech CPA 系列壓縮機、Krinner et al. 2019、Google Sycamore 補充資料（arXiv:1910.11333）。</footer>
+</main>
+<div id="tip"></div>
+
+<script>
+'use strict';
+/* ================================================================
+ * 0. 工具
+ * ================================================================ */
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, html) => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; };
+const SVGNS = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs = {}) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const H = 3600e3, D = 24 * H;
+const rnd = (k) => { const x = Math.sin(k * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+const sn = (seed, x) => { const i = Math.floor(x), f = x - i, a = rnd(seed * 7919 + i), b = rnd(seed * 7919 + i + 1), u = f * f * (3 - 2 * f); return (a + (b - a) * u) * 2 - 1; };
+const pad = (n) => String(n).padStart(2, '0');
+const fmtHM = (t) => { const d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const fmtMD = (t) => { const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate(); };
+const fmtMDHM = (t) => fmtMD(t) + ' ' + fmtHM(t);
+const f1 = (v) => v.toFixed(1), f0 = (v) => Math.round(v).toLocaleString('en-US'), f2 = (v) => v.toFixed(2);
+const fT = (T) => T >= 1 ? (T >= 100 ? T.toFixed(0) : T >= 10 ? T.toFixed(1) : T.toFixed(2)) + ' K' : (T * 1000).toFixed(T < 0.1 ? 1 : 0) + ' mK';
+const hod = (t) => { const d = new Date(t); return d.getHours() + d.getMinutes() / 60; };
+const COL = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263'];
+const STAT = { good: '#0aac23', warn: '#fbb315', serious: '#f18a59', crit: '#dc3c3d', info: '#38c6d9', off: '#5b6577' };
+const STLBL = { good: ['✓', '正常'], warn: ['!', '注意'], serious: ['!!', '嚴重'], crit: ['✕', '危急'], info: ['i', '資訊'], off: ['–', '停機'] };
+const stBadge = (s, txt) => `<span class="st ${s}"><i>${STLBL[s][0]}</i>${txt || STLBL[s][1]}</span>`;
+
+/* ================================================================
+ * 1. 模擬模型：所有數值都由時間 t 算出，彼此連動
+ * ================================================================ */
+const NOW0 = Math.floor(Date.now() / (5 * 60e3)) * 5 * 60e3;
+let NOW = NOW0;
+const B_START = NOW0 - 31 * H;                 // 系統 B 開始降溫
+const B_WARM = NOW0 - 24.5 * D;                // 系統 B 回溫換晶片（此後到 B_START 之間停機）
+const WATER_EVT = NOW0 - 12 * D - 7.2 * H;     // 冷卻水切換事件（MXC 短暫升溫）
+const CH_CLEAN = NOW0 - 95 * D;                // 冷卻水機上次清洗冷凝器
+const CW_SET = 18.0;                           // 冷卻水供水設定 °C
+
+const M = {
+  tout(t) { const h = t / H; return 18.6 + 3.6 * Math.cos(2 * Math.PI * (hod(t) - 14.5) / 24) + 1.6 * sn(1, h / 7) + 0.8 * sn(11, h / 50); },
+  util(t) { const x = hod(t); const day = 1 / (1 + Math.exp(-(x - 9) * 2)) - 1 / (1 + Math.exp(-(x - 22.5) * 2)); let u = 0.48 + 0.34 * day + 0.1 * sn(2, t / H / 1.3); if (x >= 3 && x < 3.75) u = 0.95; return clamp(u, 0.12, 0.98); },
+  bHours(t) { return (t - B_START) / H; },
+  bOn(t) { return t < B_WARM || t >= B_START; },
+  foul(t) { return 0.0029 * Math.max(0, (t - CH_CLEAN) / D); },
+  cop(t) { return 3.80 - 0.052 * (M.tout(t) - 20) - M.foul(t) + 0.03 * sn(7, t / H / 3); },
+  copClean(t) { return 3.80 - 0.052 * (M.tout(t) - 20); },
+  loads(t) {
+    const h = t / H, u = M.util(t), bOn = M.bOn(t), hb = M.bHours(t);
+    const ptA = 11.55 + 0.14 * sn(3, h * 2), ptB = bOn ? 11.82 + 0.14 * sn(4, h * 2) : 0;
+    const ghsA = 1.36 + 0.07 * sn(5, h), ghsB = bOn ? (hb < 27 ? 1.95 : 1.48) + 0.06 * sn(6, h) : 0.38;
+    const elecA = 3.85 + 1.15 * u + 0.05 * sn(8, h * 4), elecB = (t < B_WARM ? 1.55 : 0.86) + 0.03 * sn(9, h);
+    const srv = 1.95 + 0.95 * u + 0.05 * sn(10, h * 3);
+    const heatW = 0.95 * (ptA + ptB) + 0.3 * (ghsA + ghsB);
+    const chiller = heatW / M.cop(t) + 1.38;
+    const roomHeat = elecA + elecB + srv + 0.05 * (ptA + ptB) + 0.7 * (ghsA + ghsB) + 0.9;
+    const crac = roomHeat / (3.15 - 0.03 * (M.tout(t) - 20)) + 0.58 + 0.9; // +0.9 除濕再熱
+    const upsLoad = elecA + elecB + srv + 0.4;
+    const ups = upsLoad * 0.042 + 0.32;
+    const x = hod(t); const misc = 0.45 + (x >= 8 && x < 19 ? 0.62 : 0) + 0.35 + 0.25 * Math.max(0, sn(12, h * 6));
+    return { pt: ptA + ptB, chiller, ghs: ghsA + ghsB, elec: elecA + elecB, srv, crac, ups, misc, ptA, ptB, ghsA, ghsB, elecA, elecB, heatW, upsLoad, roomHeat };
+  },
+  total(t) { const L = M.loads(t); return L.pt + L.chiller + L.ghs + L.elec + L.srv + L.crac + L.ups + L.misc; },
+  qpue(t) { const L = M.loads(t); const core = L.pt + L.ghs + L.elec + L.srv; return M.total(t) / core; },
+  mxcA(t) {
+    let T = 11.2 + 0.35 * sn(13, t / H / 2) + 0.15 * sn(14, t / H / 40);
+    const dt = (t - WATER_EVT) / H;
+    if (dt > 0 && dt < 14) T += 12.5 * Math.exp(-dt / 1.8) * Math.min(1, dt * 6);
+    return T / 1000;
+  },
+  stagesA(t) { const h = t / H; return [41.3 + 0.4 * sn(15, h), 3.11 + 0.03 * sn(16, h), 0.862 + 0.01 * sn(17, h), 0.0921 + 0.0012 * sn(18, h), M.mxcA(t)]; },
+  stagesB(t) {
+    const hb = M.bHours(t); if (hb < 0) return [295, 295, 295, 295, 295];
+    const e = (T0, T1, tau, d = 0) => hb < d ? T0 : T1 + (T0 - T1) * Math.exp(-(hb - d) / tau);
+    const s50 = e(295, 44.5, 4.0), s4 = e(295, 3.3, 4.5, 0.8);
+    const pre = (k) => Math.max(s4 * k, 0.01);
+    // 27 h 起混合氣凝結、循環；之後 Still / CP / MXC 才跟著下降
+    const cond = hb < 27 ? 0 : Math.min(1, (hb - 27) / 9);
+    const still = hb < 27 ? s4 * 1.02 : Math.max(0.9, s4 * 1.02 * Math.exp(-(hb - 27) / 1.1));
+    const cp = hb < 27 ? s4 * 1.03 : Math.max(0.1, s4 * Math.exp(-(hb - 27) / 1.0));
+    const mxc = hb < 27 ? s4 * 1.04 : Math.max(0.0125, s4 * Math.exp(-(hb - 27) / 0.95) * (1 - 0.6 * cond) + 0.0125);
+    return [s50, s4, still, cp, Math.max(pre(0), mxc)];
+  },
+  t1Median(day) { // day: 相對今日的天數（負）
+    const t = NOW0 + day * D; const base = 86 + 3 * sn(20, day / 3);
+    const dEvt = (t - WATER_EVT) / D; const dip = dEvt > -0.5 && dEvt < 1.5 ? 24 * Math.exp(-Math.abs(dEvt - 0.2) * 2.2) : 0;
+    return base - dip;
+  },
+};
+
+/* 系統 A 105 位元的 T1（lognormal，少數 TLS 偏低） */
+const QUBITS = Array.from({ length: 105 }, (_, i) => {
+  const g = Math.sqrt(-2 * Math.log(rnd(300 + i) + 1e-9)) * Math.cos(2 * Math.PI * rnd(500 + i));
+  let t1 = 86 * Math.exp(0.22 * g); if ([17, 58, 91].includes(i)) t1 = 21 + 10 * rnd(i);
+  const ro = clamp(0.986 - 0.01 * Math.abs(g) * rnd(900 + i) - ([33, 70].includes(i) ? 0.035 : 0), 0.93, 0.997);
+  return { i, t1, ro, freq: 4.6 + 0.6 * rnd(700 + i) };
+});
+
+/* ================================================================
+ * 2. 圖表工具（SVG，含游標提示）
+ * ================================================================ */
+const tip = $('#tip');
+function showTip(e, title, rows) {
+  tip.innerHTML = `<div class="t">${title}</div>` + rows.map(([c, n, v]) => `<div class="r"><span>${c ? `<b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${c}"></b>` : ''}${n}</span><b>${v}</b></div>`).join('');
+  tip.style.display = 'block';
+  const r = tip.getBoundingClientRect(); let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14; if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+const hideTip = () => { tip.style.display = 'none'; };
+const legend = (box, items, sq) => { box.innerHTML = items.map(([c, n, dash]) => `<span><b class="${sq ? 'sq' : ''}" style="background:${dash ? `repeating-linear-gradient(90deg,${c} 0 4px,transparent 4px 7px)` : c}"></b>${n}</span>`).join(''); };
+
+function niceTicks(lo, hi, n = 5) {
+  const span = hi - lo || 1, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => span / s <= n) || mag * 10;
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10)); return out;
+}
+
+const CHARTS = [];
+function chart(container, o) { const c = { container, o }; CHARTS.push(c); renderChart(c); return c; }
+function renderChart(c) {
+  const box = c.container, o = c.o; const W = box.clientWidth; if (!W) return;
+  box.innerHTML = '';
+  const Hh = o.h || 220, m = Object.assign({ l: 44, r: 14, t: 10, b: 26 }, o.m || {});
+  const svg = sv('svg', { viewBox: `0 0 ${W} ${Hh}`, height: Hh, role: 'img', 'aria-label': o.aria || '' });
+  box.appendChild(svg);
+  const pw = W - m.l - m.r, ph = Hh - m.t - m.b;
+  if (o.type === 'bar') return drawBar(svg, o, W, Hh, m, pw, ph);
+  if (o.type === 'scatter') return drawScatter(svg, o, W, Hh, m, pw, ph);
+  // line / stack
+  const xs = o.x; const n = xs.length;
+  let stacks = null;
+  if (o.type === 'stack') { stacks = []; let acc = new Array(n).fill(0); o.series.forEach((s) => { const lo = acc.slice(); acc = acc.map((a, i) => a + s.values[i]); stacks.push([lo, acc.slice()]); }); }
+  let yMin = o.yMin, yMax = o.yMax;
+  if (yMin == null || yMax == null) {
+    let lo = Infinity, hi = -Infinity;
+    if (stacks) { stacks[stacks.length - 1][1].forEach((v) => { hi = Math.max(hi, v); }); lo = 0; }
+    else o.series.forEach((s) => s.values.forEach((v) => { if (v != null) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }));
+    (o.bands || []).forEach((b) => { b.hi.forEach((v) => { if (v != null) hi = Math.max(hi, v); }); b.lo.forEach((v) => { if (v != null) lo = Math.min(lo, v); }); });
+    (o.thresholds || []).forEach((t) => { hi = Math.max(hi, t.v); lo = Math.min(lo, t.v); });
+    const pd = (hi - lo) * 0.08 || 1; if (yMin == null) yMin = o.zero ? 0 : lo - pd; if (yMax == null) yMax = hi + pd;
+  }
+  const xMin = o.xMin ?? xs[0], xMax = o.xMax ?? xs[n - 1];
+  const log = !!o.log;
+  const fy = (v) => log ? Math.log10(v) : v;
+  const X = (x) => m.l + (x - xMin) / (xMax - xMin) * pw;
+  const Y = (v) => m.t + ph - (fy(v) - fy(yMin)) / (fy(yMax) - fy(yMin)) * ph;
+  // 格線與軸
+  const yt = o.yTicks || (log ? [] : niceTicks(yMin, yMax, o.yN || 4));
+  yt.forEach((tk) => { const v = Array.isArray(tk) ? tk[0] : tk, lb = Array.isArray(tk) ? tk[1] : (o.yFmt || ((x) => x))(tk); const y = Y(v); if (y < m.t - 1 || y > m.t + ph + 1) return; svg.appendChild(sv('line', { x1: m.l, x2: m.l + pw, y1: y, y2: y, stroke: 'rgba(140,170,220,.10)' })); const tx = sv('text', { x: m.l - 6, y: y + 4, 'text-anchor': 'end', fill: '#8193ad', 'font-size': 11 }); tx.textContent = lb; svg.appendChild(tx); });
+  svg.appendChild(sv('line', { x1: m.l, x2: m.l + pw, y1: m.t + ph, y2: m.t + ph, stroke: 'rgba(140,170,220,.3)' }));
+  const xt = o.xTicks || [];
+  xt.forEach(([v, lb]) => { const x = X(v); const tx = sv('text', { x, y: Hh - 8, 'text-anchor': 'middle', fill: '#8193ad', 'font-size': 11 }); tx.textContent = lb; svg.appendChild(tx); });
+  // 區間標示（例如預測區、TOU）
+  (o.spans || []).forEach((s) => { const r = sv('rect', { x: X(s.x0), y: m.t, width: Math.max(0, X(s.x1) - X(s.x0)), height: ph, fill: s.fill || 'rgba(140,170,220,.05)' }); svg.appendChild(r); if (s.label) { const tx = sv('text', { x: X(s.x0) + 4, y: m.t + 12, fill: '#8193ad', 'font-size': 10.5 }); tx.textContent = s.label; svg.appendChild(tx); } });
+  // 帶狀（信賴區間）
+  (o.bands || []).forEach((b) => { let d = ''; const idx = []; b.hi.forEach((v, i) => { if (v != null) idx.push(i); }); idx.forEach((i, k) => { d += (k ? 'L' : 'M') + X(xs[i]) + ',' + Y(b.hi[i]); }); idx.slice().reverse().forEach((i) => { d += 'L' + X(xs[i]) + ',' + Y(b.lo[i]); }); svg.appendChild(sv('path', { d: d + 'Z', fill: b.fill })); });
+  // 堆疊面積
+  if (stacks) {
+    stacks.forEach(([lo, hi], k) => { let d = ''; for (let i = 0; i < n; i++) d += (i ? 'L' : 'M') + X(xs[i]) + ',' + Y(hi[i]); for (let i = n - 1; i >= 0; i--) d += 'L' + X(xs[i]) + ',' + Y(lo[i]); svg.appendChild(sv('path', { d: d + 'Z', fill: o.series[k].color, 'fill-opacity': 0.85 })); });
+    stacks.forEach(([lo, hi]) => { let d = ''; for (let i = 0; i < n; i++) d += (i ? 'L' : 'M') + X(xs[i]) + ',' + Y(hi[i]); svg.appendChild(sv('path', { d, fill: 'none', stroke: '#0f1a2e', 'stroke-width': 1.5 })); });
+  } else {
+    o.series.forEach((s) => {
+      let d = '', pen = false; s.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(xs[i]).toFixed(1) + ',' + Y(v).toFixed(1); pen = true; });
+      if (s.area) { const i0 = s.values.findIndex((v) => v != null); let i1 = s.values.length - 1; while (s.values[i1] == null) i1--; svg.appendChild(sv('path', { d: d + `L${X(xs[i1])},${Y(yMin)}L${X(xs[i0])},${Y(yMin)}Z`, fill: s.color, 'fill-opacity': 0.12 })); }
+      svg.appendChild(sv('path', { d, fill: 'none', stroke: s.color, 'stroke-width': s.width || 2, 'stroke-dasharray': s.dash || '', 'stroke-linejoin': 'round' }));
+    });
+  }
+  (o.thresholds || []).forEach((t) => { const y = Y(t.v); svg.appendChild(sv('line', { x1: m.l, x2: m.l + pw, y1: y, y2: y, stroke: t.color || '#dc3c3d', 'stroke-dasharray': '5 4', 'stroke-width': 1.3 })); const tx = sv('text', { x: m.l + pw - 4, y: y - 5, 'text-anchor': 'end', fill: '#c9d4e6', 'font-size': 11 }); tx.textContent = t.label; svg.appendChild(tx); });
+  (o.marks || []).forEach((mk) => { const x = X(mk.x); svg.appendChild(sv('line', { x1: x, x2: x, y1: m.t, y2: m.t + ph, stroke: mk.color || 'rgba(224,165,74,.7)', 'stroke-dasharray': '3 3' })); const tx = sv('text', { x: x + 4, y: m.t + (mk.dy || 12), fill: '#e0c08a', 'font-size': 11 }); tx.textContent = mk.label; svg.appendChild(tx); });
+  (o.labels || []).forEach((lb) => { const tx = sv('text', { x: X(lb.x) + (lb.dx || 6), y: Y(lb.y) + (lb.dy || 4), fill: '#c9d4e6', 'font-size': 11, 'text-anchor': lb.anchor || 'start' }); tx.textContent = lb.text; svg.appendChild(tx); });
+  // 游標層
+  const cross = sv('line', { y1: m.t, y2: m.t + ph, stroke: 'rgba(220,230,245,.45)', visibility: 'hidden' }); svg.appendChild(cross);
+  const dots = o.series.map((s) => { const c = sv('circle', { r: 4.5, fill: s.color, stroke: '#0f1a2e', 'stroke-width': 2, visibility: 'hidden' }); svg.appendChild(c); return c; });
+  const hit = sv('rect', { x: m.l, y: m.t, width: pw, height: ph, fill: 'transparent' }); svg.appendChild(hit);
+  const fmtX = o.tipX || fmtMDHM, fmtV = o.tipFmt || ((v) => f1(v));
+  hit.addEventListener('mousemove', (e) => {
+    const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) * (W / r.width);
+    const xv = xMin + (px - m.l) / pw * (xMax - xMin);
+    let bi = 0, bd = Infinity; xs.forEach((x, i) => { const d = Math.abs(x - xv); if (d < bd) { bd = d; bi = i; } });
+    const x = X(xs[bi]); cross.setAttribute('x1', x); cross.setAttribute('x2', x); cross.setAttribute('visibility', 'visible');
+    const rows = [];
+    o.series.forEach((s, k) => { const v = s.values[bi]; const yv = stacks ? stacks[k][1][bi] : v; if (v == null) { dots[k].setAttribute('visibility', 'hidden'); return; } dots[k].setAttribute('cx', x); dots[k].setAttribute('cy', Y(yv)); dots[k].setAttribute('visibility', 'visible'); rows.push([s.color, s.name, fmtV(v)]); });
+    if (stacks) { rows.reverse(); rows.push([null, '合計', fmtV(stacks[stacks.length - 1][1][bi])]); }
+    (o.bands || []).forEach((b) => { if (b.hi[bi] != null) rows.push([null, b.name, fmtV(b.lo[bi]) + ' – ' + fmtV(b.hi[bi])]); });
+    showTip(e, fmtX(xs[bi]), rows);
+  });
+  hit.addEventListener('mouseleave', () => { cross.setAttribute('visibility', 'hidden'); dots.forEach((d) => d.setAttribute('visibility', 'hidden')); hideTip(); });
+}
+
+function drawBar(svg, o, W, Hh, m, pw, ph) {
+  const cats = o.cats, n = cats.length, stacked = o.series.length > 1;
+  const totals = cats.map((_, i) => o.series.reduce((a, s) => a + (s.values[i] || 0), 0));
+  const yMax = o.yMax ?? Math.max(...totals, ...(o.thresholds || []).map((t) => t.v)) * 1.1, yMin = 0;
+  if (o.horizontal) {
+    const bh = Math.min(22, ph / n * 0.7), gap = ph / n;
+    const X = (v) => m.l + v / yMax * pw;
+    cats.forEach((c, i) => {
+      const y = m.t + i * gap + (gap - bh) / 2; let x0 = 0;
+      o.series.forEach((s) => { const v = s.values[i]; const col = s.colors ? s.colors[i] : s.color; svg.appendChild(sv('rect', { x: X(x0), y, width: Math.max(1, X(x0 + v) - X(x0) - 1), height: bh, rx: 3, fill: col })); x0 += v; });
+      const lt = sv('text', { x: m.l - 8, y: y + bh / 2 + 4, 'text-anchor': 'end', fill: '#c9d4e6', 'font-size': 12 }); lt.textContent = c; svg.appendChild(lt);
+      const vt = sv('text', { x: X(totals[i]) + 6, y: y + bh / 2 + 4, fill: '#c9d4e6', 'font-size': 12 }); vt.textContent = (o.valFmt || f1)(totals[i]); svg.appendChild(vt);
+      const hit = sv('rect', { x: m.l - m.l, y: m.t + i * gap, width: W, height: gap, fill: 'transparent' }); svg.appendChild(hit);
+      hit.addEventListener('mousemove', (e) => showTip(e, c, o.series.map((s) => [s.colors ? s.colors[i] : s.color, s.name, (o.valFmt || f1)(s.values[i]) + (o.unit || '')]).concat(o.extraTip ? o.extraTip(i) : [])));
+      hit.addEventListener('mouseleave', hideTip);
+    });
+    return;
+  }
+  const Y = (v) => m.t + ph - (v - yMin) / (yMax - yMin) * ph;
+  niceTicks(0, yMax, o.yN || 4).forEach((v) => { const y = Y(v); svg.appendChild(sv('line', { x1: m.l, x2: m.l + pw, y1: y, y2: y, stroke: 'rgba(140,170,220,.10)' })); const tx = sv('text', { x: m.l - 6, y: y + 4, 'text-anchor': 'end', fill: '#8193ad', 'font-size': 11 }); tx.textContent = (o.yFmt || ((x) => x))(v); svg.appendChild(tx); });
+  svg.appendChild(sv('line', { x1: m.l, x2: m.l + pw, y1: m.t + ph, y2: m.t + ph, stroke: 'rgba(140,170,220,.3)' }));
+  const gap = pw / n, bw = Math.max(2, Math.min(34, gap * 0.72));
+  cats.forEach((c, i) => {
+    const x = m.l + i * gap + (gap - bw) / 2; let acc = 0;
+    o.series.forEach((s, k) => {
+      const v = s.values[i] || 0; if (!v) return; const y0 = Y(acc), y1 = Y(acc + v); acc += v;
+      const col = s.colors ? s.colors[i] : s.color; const top = k === o.series.length - 1 || !stacked;
+      const hgt = Math.max(1, y0 - y1 - (stacked && k > 0 ? 0 : 0) - (stacked ? 1 : 0));
+      svg.appendChild(sv('rect', { x, y: y1 + (stacked ? 1 : 0), width: bw, height: hgt, rx: top ? 3 : 1, fill: col, 'fill-opacity': s.opac ? s.opac[i] : 1 }));
+    });
+    if ((o.labelEvery && i % o.labelEvery === 0) || (!o.labelEvery)) { const tx = sv('text', { x: x + bw / 2, y: Hh - 8, 'text-anchor': 'middle', fill: '#8193ad', 'font-size': 11 }); tx.textContent = c; svg.appendChild(tx); }
+    const hit = sv('rect', { x: m.l + i * gap, y: m.t, width: gap, height: ph, fill: 'transparent' }); svg.appendChild(hit);
+    hit.addEventListener('mousemove', (e) => showTip(e, (o.tipCat || ((c) => c))(c, i), o.series.map((s) => [s.colors ? s.colors[i] : s.color, s.name, (o.valFmt || f1)(s.values[i] || 0) + (o.unit || '')]).concat(stacked ? [[null, '合計', (o.valFmt || f1)(totals[i]) + (o.unit || '')]] : []).concat(o.extraTip ? o.extraTip(i) : [])));
+    hit.addEventListener('mouseleave', hideTip);
+  });
+  (o.thresholds || []).forEach((t) => { const y = Y(t.v); svg.appendChild(sv('line', { x1: m.l, x2: m.l + pw, y1: y, y2: y, stroke: t.color || '#dc3c3d', 'stroke-dasharray': '5 4', 'stroke-width': 1.3 })); const tx = sv('text', { x: m.l + pw - 4, y: y - 5, 'text-anchor': 'end', fill: '#c9d4e6', 'font-size': 11 }); tx.textContent = t.label; svg.appendChild(tx); });
+}
+
+function drawScatter(svg, o, W, Hh, m, pw, ph) {
+  const [x0, x1] = o.xr, [y0, y1] = o.yr;
+  const X = (v) => m.l + (v - x0) / (x1 - x0) * pw, Y = (v) => m.t + ph - (v - y0) / (y1 - y0) * ph;
+  niceTicks(y0, y1, 4).forEach((v) => { const y = Y(v); svg.appendChild(sv('line', { x1: m.l, x2: m.l + pw, y1: y, y2: y, stroke: 'rgba(140,170,220,.10)' })); const tx = sv('text', { x: m.l - 6, y: y + 4, 'text-anchor': 'end', fill: '#8193ad', 'font-size': 11 }); tx.textContent = v.toFixed(1); svg.appendChild(tx); });
+  niceTicks(x0, x1, 6).forEach((v) => { const tx = sv('text', { x: X(v), y: Hh - 8, 'text-anchor': 'middle', fill: '#8193ad', 'font-size': 11 }); tx.textContent = v + ' °C'; svg.appendChild(tx); });
+  svg.appendChild(sv('line', { x1: m.l, x2: m.l + pw, y1: m.t + ph, y2: m.t + ph, stroke: 'rgba(140,170,220,.3)' }));
+  o.series.forEach((s) => s.pts.forEach(([x, y]) => svg.appendChild(sv('circle', { cx: X(x), cy: Y(y), r: 3.2, fill: s.color, 'fill-opacity': 0.75, stroke: '#0f1a2e', 'stroke-width': 1 }))));
+  (o.lines || []).forEach((l) => { svg.appendChild(sv('line', { x1: X(x0), y1: Y(l.f(x0)), x2: X(x1), y2: Y(l.f(x1)), stroke: l.color, 'stroke-width': 2, 'stroke-dasharray': l.dash || '' })); });
+  const hit = sv('rect', { x: m.l, y: m.t, width: pw, height: ph, fill: 'transparent' }); svg.appendChild(hit);
+  hit.addEventListener('mousemove', (e) => {
+    const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) * (W / r.width), py = (e.clientY - r.top) * (Hh / r.height);
+    let best = null, bd = 18; o.series.forEach((s) => s.pts.forEach((p) => { const d = Math.hypot(X(p[0]) - px, Y(p[1]) - py); if (d < bd) { bd = d; best = [s, p]; } }));
+    if (best) showTip(e, best[0].name, [[best[0].color, '室外', best[1][0].toFixed(1) + ' °C'], [null, 'COP', best[1][1].toFixed(2)], [null, '時間', fmtMDHM(best[1][2])]]); else hideTip();
+  });
+  hit.addEventListener('mouseleave', hideTip);
+}
+
+/* ================================================================
+ * 3. 分頁
+ * ================================================================ */
+const TABS = [['overview', '總覽'], ['cryo', '低溫與設備'], ['ems', 'EMS 能源'], ['eff', '冷熱電效率'], ['pdm', '預測維護'], ['alarm', '告警與聯鎖'], ['qpu', '量子效能與服務'], ['plan', '系統規劃']];
+const built = {};
+function showTab(id) {
+  if (!TABS.some((t) => t[0] === id)) id = 'overview';
+  document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'v-' + id));
+  document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.id === id));
+  if (!built[id]) { built[id] = true; BUILD[id](); }
+  CHARTS.forEach((c) => { if (c.container.closest('.view.on') && !c.container.querySelector('svg')) renderChart(c); });
+  refresh();
+}
+TABS.forEach(([id, name]) => { const b = el('button', { 'data-id': id }, name); b.onclick = () => { history.replaceState(null, '', '#' + id); showTab(id); }; $('#tabs').appendChild(b); });
+addEventListener('resize', () => { clearTimeout(window.__rz); window.__rz = setTimeout(() => CHARTS.forEach((c) => { if (c.container.closest('.view.on')) renderChart(c); }), 120); });
+
+/* ================================================================
+ * 4. 設備清單（與 3D 周邊模型對應）
+ * ================================================================ */
+const DEVICES = [
+  { id: 'A-DR', name: '稀釋冷凍機 A', sys: 'A', x: 230, y: 200, w: 92, h: 92, round: true, d3: 'dilution', kind: 'dr' },
+  { id: 'A-PT', name: '脈衝管壓縮機 A', sys: 'A', x: 340, y: 280, w: 54, h: 44, d3: 'pulsetube', kind: 'pt' },
+  { id: 'A-GHS', name: '氣體處理系統 A', sys: 'A', x: 330, y: 120, w: 70, h: 46, d3: 'monitor', kind: 'ghs' },
+  { id: 'A-RACK', name: '控制電子機櫃 A', sys: 'A', x: 120, y: 205, w: 58, h: 70, d3: 'electronics', kind: 'rack' },
+  { id: 'A-TANK', name: '混合氣儲存槽 A', sys: 'A', x: 420, y: 92, w: 34, h: 34, round: true, d3: 'monitor', kind: 'tank' },
+  { id: 'A-TRAP', name: '液氮冷阱 A', sys: 'A', x: 275, y: 92, w: 26, h: 26, round: true, d3: 'overview', kind: 'trap' },
+  { id: 'B-DR', name: '稀釋冷凍機 B', sys: 'B', x: 600, y: 200, w: 92, h: 92, round: true, d3: 'cooldown', kind: 'dr' },
+  { id: 'B-PT', name: '脈衝管壓縮機 B', sys: 'B', x: 710, y: 280, w: 54, h: 44, d3: 'pulsetube', kind: 'pt' },
+  { id: 'B-GHS', name: '氣體處理系統 B', sys: 'B', x: 700, y: 120, w: 70, h: 46, d3: 'monitor', kind: 'ghs' },
+  { id: 'B-RACK', name: '控制電子機櫃 B', sys: 'B', x: 490, y: 205, w: 58, h: 70, d3: 'electronics', kind: 'rack' },
+  { id: 'B-TANK', name: '混合氣儲存槽 B', sys: 'B', x: 790, y: 92, w: 34, h: 34, round: true, d3: 'monitor', kind: 'tank' },
+  { id: 'SRV', name: '控制電腦 / 解碼伺服器', sys: '共用', x: 22, y: 84, w: 60, h: 64, d3: 'software', kind: 'srv' },
+  { id: 'UPS', name: 'UPS 不斷電（80 kVA）', sys: '共用', x: 18, y: 352, w: 64, h: 40, d3: 'infra', kind: 'ups' },
+  { id: 'MDP', name: '配電盤 MDP', sys: '共用', x: 30, y: 220, w: 40, h: 74, d3: 'infra', kind: 'mdp' },
+  { id: 'ISO', name: '隔離變壓器', sys: '共用', x: 130, y: 352, w: 44, h: 34, d3: 'infra', kind: 'iso' },
+  { id: 'CRAC', name: '精密空調 / 壓縮空氣', sys: '共用', x: 300, y: 24, w: 170, h: 34, d3: 'infra', kind: 'crac' },
+  { id: 'CH-1', name: '冷卻水機 CH-1（運轉）', sys: '共用', x: 895, y: 150, w: 70, h: 60, d3: 'infra', kind: 'ch' },
+  { id: 'CH-2', name: '冷卻水機 CH-2（備援）', sys: '共用', x: 895, y: 260, w: 70, h: 60, d3: 'infra', kind: 'ch2' },
+  { id: 'GND', name: '單點接地排', sys: '共用', x: 400, y: 365, w: 40, h: 16, d3: 'infra', kind: 'gnd' },
+];
+
+/* ================================================================
+ * 5. 預測維護資產
+ * ================================================================ */
+// 每項：指標歷史 = base + slope*day + 雜訊；門檻；以最近 60 天線性回歸外推
+const PDM = [
+  { id: 'scroll', dev: 'A-GHS', asset: '渦卷乾式泵（GHS A）', comp: '尖封（tip seal）', ind: '基礎壓力', unit: 'mbar', fmt: (v) => v.toExponential(1), log: true,
+    gen: (d) => 2.1e-2 * Math.exp(0.0105 * (d + 120)) * (1 + 0.06 * sn(31, d / 2)), thr: 1.2e-1, hrs: '11,800 h（自上次更換）', action: '更換尖封：不需回溫，切換至備用泵即可（約 2 小時）', d3: 'monitor' },
+  { id: 'trap', dev: 'A-TRAP', asset: '冷阱（GHS A）', comp: '雜質累積 / 流阻', ind: '凝結壓力', unit: 'mbar', fmt: (v) => v.toFixed(0),
+    gen: (d) => 470 + 1.4 * (d + 90 > 0 ? d + 90 : 0) + 6 * sn(32, d / 1.5), thr: 700, hrs: '上次再生 92 天前', action: '冷阱再生（加熱清理）：循環需暫停約 6 小時，MXC 會短暫升溫', d3: 'monitor' },
+  { id: 'turbo', dev: 'A-GHS', asset: '渦輪分子泵（GHS A）', comp: '軸承', ind: '軸承振動 RMS', unit: 'mm/s', fmt: (v) => v.toFixed(2),
+    gen: (d) => 0.82 + 0.0045 * (d + 120) + 0.00005 * Math.pow(Math.max(0, d + 60), 2) + 0.03 * sn(33, d / 2), thr: 2.2, hrs: '26,400 h', action: '更換渦輪泵（送原廠保養）：需停止循環，併入回溫窗口', d3: 'monitor' },
+  { id: 'adsA', dev: 'A-PT', asset: '脈衝管壓縮機 A', comp: '吸附器（adsorber）', ind: '累計運轉時數', unit: 'h', fmt: (v) => f0(v),
+    gen: (d) => 18420 + 24 * d, thr: 20000, hrs: '18,420 h', action: '依廠商建議約 20,000 h 更換吸附器；需停壓縮機 → 併入回溫窗口', d3: 'pulsetube', linear: true },
+  { id: 'heA', dev: 'A-PT', asset: '脈衝管壓縮機 A', comp: '氦氣充填', ind: '停機靜壓', unit: 'bar', fmt: (v) => v.toFixed(2),
+    gen: (d) => 16.82 - 0.0031 * (d + 180) + 0.015 * sn(34, d / 5), thr: 16.0, thrLow: true, hrs: '出廠 16.85 bar', action: '補充高純氦氣；同時做接頭檢漏', d3: 'pulsetube' },
+  { id: 'valve', dev: 'A-DR', asset: '脈衝管冷頭 A', comp: '旋轉閥 / 馬達', ind: '4 K 級溫度', unit: 'K', fmt: (v) => v.toFixed(3),
+    gen: (d) => 3.02 + 0.00095 * (d + 120) + 0.012 * sn(35, d / 3), thr: 3.35, hrs: '18,420 h', action: '更換旋轉閥（遠端馬達，可在回溫時一併處理）', d3: 'pulsetube' },
+  { id: 'chcop', dev: 'CH-1', asset: '冷卻水機 CH-1', comp: '冷凝器結垢', ind: 'COP（溫度修正後）', unit: '', fmt: (v) => v.toFixed(2),
+    gen: (d) => 3.80 - 0.0029 * (d + 95) + 0.03 * sn(36, d / 2), thr: 3.35, thrLow: true, hrs: '上次清洗 95 天前', action: '切換 CH-2 後清洗 CH-1 冷凝器鰭片（不影響運轉）', d3: 'infra' },
+  { id: 'pump', dev: 'CH-1', asset: '冷卻水泵 P-1', comp: '軸承 / 機械軸封', ind: '振動 RMS', unit: 'mm/s', fmt: (v) => v.toFixed(2),
+    gen: (d) => 1.35 + 0.0012 * (d + 120) + 0.05 * sn(37, d / 2), thr: 4.5, hrs: '9,850 h', action: '例行潤滑；P-2 備援', d3: 'infra' },
+  { id: 'bat', dev: 'UPS', asset: 'UPS 電池組', comp: 'VRLA 電池（32 顆）', ind: '平均內阻增幅', unit: '%', fmt: (v) => v.toFixed(1),
+    gen: (d) => 4 + 0.105 * (d + 120) + 0.6 * sn(38, d / 4), thr: 30, hrs: '使用 3.4 年', action: '下半年編列電池更換；更換前做放電測試確認備援時間', d3: 'infra' },
+  { id: 'crac', dev: 'CRAC', asset: '精密空調', comp: '空氣濾網', ind: '濾網壓差', unit: 'Pa', fmt: (v) => v.toFixed(0),
+    gen: (d) => 62 + 1.15 * Math.max(0, d + 70) + 3 * sn(39, d), thr: 150, hrs: '上次更換 70 天前', action: '更換濾網（不影響運轉）', d3: 'infra' },
+  { id: 'adsB', dev: 'B-PT', asset: '脈衝管壓縮機 B', comp: '吸附器（adsorber）', ind: '累計運轉時數', unit: 'h', fmt: (v) => f0(v),
+    gen: (d) => 6230 + (d > -1.3 ? 24 * (d + 1.3) : 0), thr: 20000, hrs: '6,230 h', action: '—', d3: 'pulsetube', linear: true },
+  { id: 'ilk', dev: 'ISO', asset: '隔離變壓器', comp: '繞組溫度', ind: '繞組溫升', unit: 'K', fmt: (v) => v.toFixed(1),
+    gen: (d) => 38 + 2 * sn(40, d / 3), thr: 80, hrs: '—', action: '—', d3: 'infra' },
+];
+function pdmCalc(p) {
+  const days = []; for (let d = -120; d <= 0; d++) days.push(d);
+  const vals = days.map((d) => p.gen(d)); const cur = vals[vals.length - 1];
+  // 以最近 60 天回歸（對數指標用 log）
+  const tr = (v) => p.log ? Math.log(v) : v, inv = (v) => p.log ? Math.exp(v) : v;
+  const xs = days.slice(-60), ys = vals.slice(-60).map(tr);
+  const mx = xs.reduce((a, b) => a + b) / xs.length, my = ys.reduce((a, b) => a + b) / ys.length;
+  const sxy = xs.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0), sxx = xs.reduce((a, x) => a + (x - mx) ** 2, 0);
+  let slope = sxy / sxx, icpt = my - slope * mx;
+  if (p.id === 'turbo') { // 加速退化：用二次項
+    slope = (tr(vals[120]) - tr(vals[100])) / 20; icpt = tr(vals[120]);
+  }
+  const resid = Math.sqrt(ys.reduce((a, y, i) => a + (y - (icpt + slope * xs[i])) ** 2, 0) / ys.length);
+  const thrT = tr(p.thr); const good = p.thrLow ? slope < 0 : slope > 0;
+  let rul = good && Math.abs(slope) > 1e-9 ? (thrT - tr(cur)) / slope : Infinity; if (rul < 0) rul = 0;
+  const sigS = resid * 1.5 / Math.sqrt(sxx) * 4 + Math.abs(slope) * 0.12;
+  const rulLo = good ? Math.max(0, (thrT - tr(cur)) / (slope + Math.sign(slope) * sigS)) : Infinity;
+  const rulHi = good && Math.abs(slope) - sigS > 0 ? (thrT - tr(cur)) / (slope - Math.sign(slope) * sigS) : Infinity;
+  const frac = p.thrLow ? (cur - p.thr) / (p.gen(-120) - p.thr) : (p.thr - cur) / (p.thr - p.gen(-120));
+  let health = Math.round(clamp(100 * Math.min(clamp(frac, 0, 1) * 0.6 + 0.4 * clamp(rul / 365, 0, 1), 1), 3, 99));
+  if (p.linear) health = Math.round(clamp(100 * (1 - cur / p.thr) * 1.4 + 20, 3, 99));
+  const st = rul < 30 ? 'serious' : rul < 90 ? 'warn' : 'good';
+  return { days, vals, cur, slope, icpt, resid, rul, rulLo, rulHi, health, st, tr, inv, sigS };
+}
+PDM.forEach((p) => { p.c = pdmCalc(p); });
+const pdmById = Object.fromEntries(PDM.map((p) => [p.id, p]));
+
+/* ================================================================
+ * 6. 告警與事件
+ * ================================================================ */
+function activeAlarms() {
+  const hb = M.bHours(NOW); const trap = pdmById.trap.c, scroll = pdmById.scroll.c;
+  const out = [];
+  out.push({ s: 'warn', dev: 'A-TRAP', m: `系統 A 冷阱流阻上升：凝結壓力 ${trap.cur.toFixed(0)} mbar（+${trap.slope.toFixed(1)} mbar/日）`, x: `外推約 ${Math.round(trap.rul)} 天達 700 mbar 上限；建議排入冷阱再生`, t: NOW - 3.2 * D });
+  out.push({ s: 'warn', dev: 'A-GHS', m: `渦卷泵 A 基礎壓力 ${scroll.cur.toExponential(1)} mbar，高於基準 3 倍`, x: '尖封磨耗；備用泵已就緒，可不回溫更換', t: NOW - 6.5 * D });
+  out.push({ s: 'warn', dev: 'CH-1', m: `冷卻水機 CH-1 COP ${M.cop(NOW).toFixed(2)}，低於同溫度基準 ${(100 * M.foul(NOW) / M.copClean(NOW)).toFixed(0)}%`, x: '冷凝器結垢趨勢；建議切換 CH-2 後清洗', t: NOW - 9 * D });
+  out.push({ s: 'warn', dev: 'UPS', m: `UPS 電池平均內阻 +${pdmById.bat.c.cur.toFixed(0)}%（門檻 +30%）`, x: '電池 3.4 年；預估可撐時間由 22 分鐘降至約 17 分鐘', t: NOW - 14 * D });
+  out.push({ s: 'info', dev: 'B-DR', m: `系統 B 降溫中：已 ${hb.toFixed(1)} 小時，混合氣循環${hb > 27 ? '已啟動' : '尚未啟動'}`, x: `預計 ${fmtMDHM(B_START + 38 * H)} 到達基礎溫度`, t: B_START });
+  if (M.loads(NOW).elecB < 1) out.push({ s: 'info', dev: 'B-RACK', m: '系統 B 控制電子待機中（輸出關閉）', x: '降溫完成後才開始 bring-up 校準', t: B_START });
+  return out;
+}
+const EVENTS = [
+  [NOW0 - 1.3 * H, 'info', 'B-DR', '系統 B：MXC < 1 K，混合氣循環穩定', '自動'],
+  [B_START + 27 * H, 'info', 'B-GHS', '系統 B：開始凝結混合氣', '值班：林'],
+  [B_START, 'info', 'B-DR', '系統 B 開始降溫（晶片更換後，20 位元 v2）', '工程：陳'],
+  [NOW0 - 3.2 * D, 'warn', 'A-TRAP', '冷阱 A 凝結壓力超過 530 mbar 注意值', '自動'],
+  [NOW0 - 6 * D - 3 * H, 'info', 'A-GHS', '值班巡檢：渦卷泵 A 異音輕微，已列追蹤', '值班：張'],
+  [NOW0 - 6.5 * D, 'warn', 'A-GHS', '渦卷泵 A 基礎壓力超過注意值', '自動'],
+  [NOW0 - 9 * D, 'warn', 'CH-1', 'CH-1 COP 低於基準 7%', '自動'],
+  [WATER_EVT + 2 * H, 'info', 'A-DR', '系統 A：全套校準重跑完成，恢復雲端服務', '自動'],
+  [WATER_EVT + 0.2 * H, 'serious', 'A-DR', '系統 A：MXC 升至 23 mK，暫停雲端任務', '自動'],
+  [WATER_EVT, 'serious', 'CH-1', 'CH-1 跳脫（冷媒高壓），冷卻水中斷 6 分鐘後 CH-2 自動接手', '自動'],
+  [NOW0 - 14 * D, 'warn', 'UPS', 'UPS 電池內阻例行量測：平均 +15%', '廠商'],
+  [NOW0 - 16 * D - 5 * H, 'info', 'MDP', '市電電壓驟降 0.18 秒（−22%），UPS 承接，無影響', '自動'],
+  [NOW0 - 23 * D, 'info', 'B-DR', '系統 B 回溫完成，進行晶片更換', '工程：陳'],
+  [NOW0 - 28 * D, 'info', 'UPS', '季度停電演練：UPS 承接 + 發電機 12 秒啟動', '設施：王'],
+];
+const ILK = [
+  ['冷卻水入水 > 27 °C 持續 60 s', '壓縮機停機', 'A-PT / B-PT 控制器', 'armed'],
+  ['冷卻水流量 < 8 L/min', '壓縮機停機', '壓縮機內建', 'armed'],
+  ['市電中斷', 'GHS 閥門關閉、混合氣經背壓閥回收至儲存槽', 'GHS 控制器（UPS 供電）', 'armed'],
+  ['OVC 壓力 > 1×10⁻³ mbar', '停止循環、關閉 Still 加熱', 'GHS 控制器', 'armed'],
+  ['凝結壓力 > 1,000 mbar', '開啟回收路徑至儲存槽', '機械背壓閥 + GHS', 'armed'],
+  ['MXC > 50 mK', '暫停雲端任務佇列', '量子控制堆疊', 'armed'],
+  ['UPS 電池 < 20%', '依序關閉 AWG 輸出 → 控制電腦安全關機', 'UPS 管理卡（SNMP）', 'armed'],
+  ['系統 B 降溫期間：Still 加熱器', '允許手動（降溫程序需要）', 'GHS B', 'bypass'],
+];
+
+/* ================================================================
+ * 7. 各分頁
+ * ================================================================ */
+const BUILD = {}; const REFRESH = {};
+let selDev = 'A-DR';
+
+function devStatus(d) {
+  const L = M.loads(NOW);
+  switch (d.id) {
+    case 'A-TRAP': return 'warn'; case 'A-GHS': return 'warn'; case 'CH-1': return 'warn'; case 'UPS': return 'warn';
+    case 'B-DR': case 'B-GHS': return 'info'; case 'B-RACK': return 'off'; case 'CH-2': return 'off';
+    default: return 'good';
+  }
+}
+function devInfo(d) {
+  const L = M.loads(NOW), sA = M.stagesA(NOW), sB = M.stagesB(NOW), hb = M.bHours(NOW);
+  const kv = []; let note = '';
+  switch (d.id) {
+    case 'A-DR': kv.push(['MXC', fT(sA[4])], ['Cold plate', fT(sA[3])], ['Still', fT(sA[2])], ['4 K 級', fT(sA[1])], ['50 K 級', fT(sA[0])], ['連續運轉', '184 天']); note = '105 位元晶片；雲端服務中。'; break;
+    case 'B-DR': kv.push(['MXC', fT(sB[4])], ['Still', fT(sB[2])], ['4 K 級', fT(sB[1])], ['50 K 級', fT(sB[0])], ['降溫已', hb.toFixed(1) + ' h'], ['預計到達', fmtMDHM(B_START + 38 * H)]); note = '更換 20 位元 v2 晶片後重新降溫。'; break;
+    case 'A-PT': case 'B-PT': { const a = d.id === 'A-PT'; const p = a ? L.ptA : L.ptB; const cwIn = CW_SET + 0.5, cwOut = cwIn + p * 0.95 / (0.1967 * 4.186); kv.push(['用電', f1(p) + ' kW'], ['高壓 / 低壓', (a ? '19.8 / 7.1' : '20.1 / 6.9') + ' bar'], ['冷卻水 入 / 出', f1(cwIn) + ' / ' + f1(cwOut) + ' °C'], ['冷卻水流量', '11.8 L/min'], ['油溫', (a ? 41.2 : 40.6) + ' °C'], ['運轉時數', a ? '18,420 h' : '6,230 h']); note = 'PT420 等級；入水上限 27 °C。'; break; }
+    case 'A-GHS': case 'B-GHS': { const a = d.id === 'A-GHS'; kv.push(['用電', f1(a ? L.ghsA : L.ghsB) + ' kW'], ['³He 流量', a ? '0.62 mmol/s' : (hb > 27 ? '0.71 mmol/s' : '—')], ['Still 抽氣壓', a ? '0.38 mbar' : (hb > 27 ? '0.52 mbar' : '—')], ['凝結壓力', a ? pdmById.trap.c.cur.toFixed(0) + ' mbar' : (hb > 27 ? '610 mbar' : '—')], ['OVC 真空', a ? '2.1×10⁻⁶ mbar' : '3.4×10⁻⁶ mbar'], ['渦卷泵基礎壓力', a ? pdmById.scroll.c.cur.toExponential(1) + ' mbar' : '1.9e-2 mbar']); note = a ? '冷阱流阻上升、渦卷泵尖封磨耗（見預測維護）。' : '降溫程序中。'; break; }
+    case 'A-RACK': case 'B-RACK': { const a = d.id === 'A-RACK'; kv.push(['用電', f1(a ? L.elecA : L.elecB) + ' kW'], ['AWG / 讀取通道', a ? '210 / 30' : '40 / 6'], ['精密直流源', a ? '118 路' : '24 路'], ['機櫃進風', a ? '22.4 °C' : '22.1 °C'], ['10 MHz / PPS 鎖定', '正常']); note = a ? '每位元約 ' + (L.elecA * 1000 / 105).toFixed(0) + ' W。' : '輸出關閉，待降溫完成。'; break; }
+    case 'A-TANK': kv.push(['儲存槽壓力', '118 mbar'], ['混合氣在循環中', '約 92%']); break;
+    case 'B-TANK': kv.push(['儲存槽壓力', hb > 27 ? '186 mbar' : '820 mbar'], ['混合氣在循環中', hb > 27 ? '約 78%' : '0%']); break;
+    case 'A-TRAP': kv.push(['液氮液位', '64%'], ['凝結壓力', pdmById.trap.c.cur.toFixed(0) + ' mbar'], ['上次再生', '92 天前']); note = '流阻上升中，建議排入再生。'; break;
+    case 'SRV': kv.push(['用電', f1(L.srv) + ' kW'], ['任務佇列', Math.round(6 + 18 * M.util(NOW)) + ' 個'], ['解碼 GPU 使用率', Math.round(40 + 50 * M.util(NOW)) + '%']); break;
+    case 'UPS': kv.push(['負載', f1(L.upsLoad) + ' kW（' + (L.upsLoad / 72 * 100).toFixed(0) + '%）'], ['模式', '雙轉換（線上式）'], ['效率', (100 * L.upsLoad / (L.upsLoad + L.ups)).toFixed(1) + '%'], ['預估備援時間', '17 分鐘'], ['電池內阻增幅', '+' + pdmById.bat.c.cur.toFixed(0) + '%']); note = '只供電給電子、電腦、GHS 控制與閥門；壓縮機與冷卻水機由發電機承接。'; break;
+    case 'MDP': kv.push(['總負載', f1(M.total(NOW)) + ' kW'], ['線電壓', '381 / 379 / 382 V'], ['功率因數', '0.94'], ['電流 THD', '7.8%']); break;
+    case 'ISO': kv.push(['繞組溫升', pdmById.ilk.c.cur.toFixed(1) + ' K'], ['接地漏電流', '0.42 mA']); break;
+    case 'CRAC': kv.push(['用電', f1(L.crac) + ' kW'], ['回風 / 送風', '23.6 / 17.2 °C'], ['相對濕度', '46%'], ['除濕再熱', '0.9 kW'], ['濾網壓差', pdmById.crac.c.cur.toFixed(0) + ' Pa']); break;
+    case 'CH-1': kv.push(['用電（含泵）', f1(L.chiller) + ' kW'], ['帶走熱量', f1(L.heatW) + ' kW'], ['COP', M.cop(NOW).toFixed(2)], ['供水 / 回水', f1(CW_SET) + ' / ' + f1(CW_SET + L.heatW / (0.4 * 4.186 * 2)) + ' °C'], ['室外溫度', f1(M.tout(NOW)) + ' °C']); note = '冷凝器結垢使 COP 下降（見冷熱電效率）。'; break;
+    case 'CH-2': kv.push(['狀態', '熱備援'], ['上次運轉', '11/21（CH-1 跳脫時接手 3 天）']); break;
+    case 'GND': kv.push(['接地電阻', '0.8 Ω'], ['各機櫃對地電位差', '< 2 mV']); break;
+  }
+  return { kv, note };
+}
+
+BUILD.overview = () => {
+  // 平面圖
+  const W = 1000, Hh = 420; const svg = sv('svg', { viewBox: `0 0 ${W} ${Hh}` });
+  svg.appendChild(sv('rect', { x: 10, y: 10, width: 850, height: 400, rx: 8, fill: '#0c1526', stroke: 'rgba(140,170,220,.25)' }));
+  svg.appendChild(sv('rect', { x: 870, y: 10, width: 120, height: 400, rx: 8, fill: '#0a111e', stroke: 'rgba(140,170,220,.15)', 'stroke-dasharray': '4 4' }));
+  const t1 = sv('text', { x: 930, y: 32, 'text-anchor': 'middle', fill: '#8193ad', 'font-size': 12 }); t1.textContent = '室外'; svg.appendChild(t1);
+  [[190, 'Bay A · 系統 A（105 位元）'], [560, 'Bay B · 系統 B（20 位元）']].forEach(([x, s]) => { svg.appendChild(sv('rect', { x: x - 100, y: 75, width: 365, height: 265, rx: 8, fill: 'rgba(56,198,217,.03)', stroke: 'rgba(56,198,217,.18)' })); const t = sv('text', { x: x - 90, y: 333, fill: '#7ea9b5', 'font-size': 12 }); t.textContent = s; svg.appendChild(t); });
+  // 管線（示意）
+  const pipe = (pts, c, w = 2, dash = '') => svg.appendChild(sv('polyline', { points: pts.map((p) => p.join(',')).join(' '), fill: 'none', stroke: c, 'stroke-width': w, 'stroke-opacity': 0.7, 'stroke-dasharray': dash }));
+  pipe([[895, 180], [850, 180], [850, 302], [394, 302]], '#4fa3ff', 3); pipe([[850, 302], [764, 302]], '#4fa3ff', 3);
+  pipe([[367, 280], [367, 246], [322, 246]], '#5ee08a', 2); pipe([[737, 280], [737, 246], [692, 246]], '#5ee08a', 2);
+  pipe([[330, 143], [276, 143], [276, 200]], '#c58bff', 2); pipe([[700, 143], [646, 143], [646, 200]], '#c58bff', 2);
+  pipe([[178, 230], [230, 230]], '#ff9f43', 2, '4 3'); pipe([[548, 230], [600, 230]], '#ff9f43', 2, '4 3');
+  pipe([[50, 294], [50, 352]], '#ffd166', 2); pipe([[70, 250], [120, 250]], '#ffd166', 2); pipe([[82, 370], [130, 370]], '#ffd166', 2);
+  pipe([[52, 148], [52, 180], [120, 220]], '#38c6d9', 1.5, '2 3'); pipe([[82, 100], [86, 68], [490, 68], [490, 205]], '#38c6d9', 1.5, '2 3');
+  DEVICES.forEach((d) => {
+    const g = sv('g', { class: 'dev', 'data-id': d.id, tabindex: 0, role: 'button', 'aria-label': d.name });
+    const st = devStatus(d);
+    if (d.round) g.appendChild(sv('circle', { cx: d.x + d.w / 2, cy: d.y + d.h / 2, r: d.w / 2 + 3, fill: 'none', stroke: 'transparent' }));
+    const body = sv('rect', { class: 'body', x: d.x, y: d.y, width: d.w, height: d.h, rx: d.round ? d.w / 2 : 5, fill: '#16243d', stroke: 'rgba(140,170,220,.35)' });
+    g.appendChild(body);
+    g.appendChild(sv('rect', { x: d.x, y: d.y + (d.round ? d.h / 2 - 2 : 0), width: d.round ? d.w : 4, height: d.round ? 4 : d.h, rx: 2, fill: STAT[st], class: 'stbar' }));
+    const lb = sv('text', { x: d.x + d.w / 2, y: d.y + d.h + 13, 'text-anchor': 'middle', fill: '#c9d4e6', 'font-size': 11 }); lb.textContent = d.id; g.appendChild(lb);
+    const SHORT = { pt: '壓縮機', ghs: 'GHS', rack: '控制機櫃', srv: '伺服器', ups: 'UPS', mdp: '配電', iso: '隔離', crac: '精密空調 / 壓縮空氣', ch: '冷卻水機', ch2: '冷卻水機' };
+    if (SHORT[d.kind] && d.w >= 40 && d.h >= 30) { const tt = sv('text', { x: d.x + d.w / 2 + 2, y: d.y + d.h / 2 + 4, 'text-anchor': 'middle', fill: '#9fb0c8', 'font-size': 10.5 }); tt.textContent = SHORT[d.kind]; g.appendChild(tt); }
+    if (d.kind === 'dr') { const tt = sv('text', { x: d.x + d.w / 2, y: d.y + d.h / 2 - 10, 'text-anchor': 'middle', fill: '#e8eef8', 'font-size': 12, 'font-weight': 700, class: 'drT' }); g.appendChild(tt); }
+    g.addEventListener('click', () => { selDev = d.id; REFRESH.overview(); });
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selDev = d.id; REFRESH.overview(); } });
+    svg.appendChild(g);
+  });
+  $('#plan').appendChild(svg);
+  $('#plan-legend').innerHTML = ['good', 'warn', 'info', 'off'].map((s) => stBadge(s, { good: '正常', warn: '注意', info: '程序進行中', off: '待機 / 備援' }[s])).join('') +
+    '<span class="faint" style="margin-left:8px">管線：</span>' + [['#4fa3ff', '冷卻水'], ['#5ee08a', '脈衝管氦氣'], ['#c58bff', '混合氣'], ['#ff9f43', '微波/DC'], ['#ffd166', '電力'], ['#38c6d9', '資料']].map(([c, n]) => `<span><b style="background:${c}"></b>${n}</span>`).join('');
+  // 24 小時負載
+  const xs = [], tot = []; for (let t = NOW0 - D; t <= NOW0; t += 5 * 60e3) { xs.push(t); tot.push(M.total(t)); }
+  const xt = []; for (let k = 0; k <= 24; k += 6) { const t = NOW0 - D + k * H; xt.push([t, fmtHM(t)]); }
+  chart($('#ov-load'), { type: 'line', x: xs, series: [{ name: '總用電', color: COL[0], values: tot, area: true }], xTicks: xt, yFmt: (v) => v + '', tipFmt: (v) => f1(v) + ' kW', h: 210, yMin: 0, yMax: 80, thresholds: [{ v: 80 * 0.85, label: '需量警戒 68 kW（契約 80 kW 的 85%）', color: '#fbb315' }], marks: B_START > NOW0 - D ? [{ x: B_START, label: '系統 B 開始降溫' }] : [] });
+};
+REFRESH.overview = () => {
+  const L = M.loads(NOW), tot = M.total(NOW), sA = M.stagesA(NOW), sB = M.stagesB(NOW), hb = M.bHours(NOW);
+  let eDay = 0; for (let t = NOW - D; t < NOW; t += 15 * 60e3) eDay += M.total(t) * 0.25;
+  const al = activeAlarms();
+  const prog = clamp(hb / 38, 0, 1);
+  $('#ov-kpis').innerHTML = [
+    ['即時總用電', f1(tot), 'kW', `契約 80 kW · 使用 ${(tot / 80 * 100).toFixed(0)}%`],
+    ['過去 24 小時用電', f0(eDay), 'kWh', `碳排 ${(eDay * 0.474 / 1000).toFixed(2)} tCO₂e`],
+    ['Q-PUE', M.qpue(NOW).toFixed(2), '', '總用電 ÷ 量子核心用電'],
+    ['系統 A · MXC', (sA[4] * 1000).toFixed(1), 'mK', stBadge('good', '穩定')],
+    ['系統 B · 降溫', (prog * 100).toFixed(0), '%', `MXC ${fT(sB[4])} · 預計 ${fmtHM(B_START + 38 * H)}`],
+    ['雲端服務可用率', '97.4', '%', '30 天；目標 97%'],
+    ['作用中告警', al.filter((a) => a.s !== 'info').length, '項', stBadge('warn', '注意 ' + al.filter((a) => a.s === 'warn').length) + ' ' + stBadge('info', '資訊 ' + al.filter((a) => a.s === 'info').length)],
+  ].map(([k, v, u, d]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}<small>${u}</small></div><div class="d">${d}</div></div>`).join('');
+  // 平面圖文字與選取
+  document.querySelectorAll('#plan .dev').forEach((g) => {
+    g.classList.toggle('sel', g.dataset.id === selDev);
+    const t = g.querySelector('.drT'); if (t) t.textContent = g.dataset.id === 'A-DR' ? fT(sA[4]) : fT(sB[4]);
+  });
+  const d = DEVICES.find((x) => x.id === selDev); const info = devInfo(d); const st = devStatus(d);
+  const pd = PDM.filter((p) => p.dev === d.id);
+  const rel = al.filter((a) => a.dev === d.id);
+  $('#dev-detail').innerHTML = `<div class="hd"><h3>${d.name}</h3>${stBadge(st)}</div>
+    <div class="muted" style="font-size:12px;margin-bottom:8px">${d.id} · ${d.sys === '共用' ? '共用設施' : '系統 ' + d.sys}</div>
+    <div class="kv">${info.kv.map(([k, v]) => `<div>${k}</div><div>${v}</div>`).join('')}</div>
+    ${info.note ? `<p class="muted" style="font-size:12.5px;margin:10px 0 0">${info.note}</p>` : ''}
+    ${pd.length ? `<h3 style="margin-top:14px">健康度</h3>` + pd.map((p) => `<div style="display:grid;grid-template-columns:1fr 90px 46px;gap:8px;align-items:center;font-size:12.5px;margin:4px 0"><span>${p.comp}</span><div class="bar-in"><div style="width:${p.c.health}%;background:${STAT[p.c.st]}"></div></div><span class="num" style="text-align:right">${p.c.health}</span></div>`).join('') : ''}
+    ${rel.length ? `<h3 style="margin-top:14px">相關告警</h3>` + rel.map((a) => `<div style="font-size:12.5px;margin:3px 0">${stBadge(a.s, '')} ${a.m}</div>`).join('') : ''}
+    <p style="margin:14px 0 0;font-size:12.5px">在 3D 模型中查看：<a href="peripherals.html#${d.d3}">peripherals.html#${d.d3}</a></p>`;
+  // 告警
+  $('#ov-alarm-n').textContent = al.length + ' 項';
+  $('#ov-alarms').innerHTML = al.map((a) => `<div class="alarm ${a.s}">${stBadge(a.s, '')}<div class="m">${a.m}</div><div class="w">${fmtMDHM(a.t)}</div><div class="x">${a.dev} · ${a.x}</div></div>`).join('');
+};
+
+BUILD.cryo = () => {
+  // 30 天 MXC
+  const xs = [], v = []; for (let t = NOW0 - 30 * D; t <= NOW0; t += H) { xs.push(t); v.push(M.mxcA(t) * 1000); }
+  const xt = []; for (let k = 30; k >= 0; k -= 5) { const t = NOW0 - k * D; xt.push([t, fmtMD(t)]); }
+  chart($('#cryo-mxc'), { type: 'line', x: xs, series: [{ name: 'MXC', color: COL[6], values: v }], xTicks: xt, yMin: 8, yMax: 26, tipFmt: (x) => x.toFixed(1) + ' mK', thresholds: [{ v: 20, label: '服務門檻 20 mK', color: '#fbb315' }], marks: [{ x: WATER_EVT, label: 'CH-1 跳脫、冷卻水中斷 6 分鐘', dy: 14 }], h: 220 });
+  // B 降溫曲線（對數）
+  const xb = [], s = [[], [], [], [], []]; const names = ['50 K 級', '4 K 級', 'Still', 'Cold plate', 'MXC'];
+  for (let t = B_START - 2 * H; t <= B_START + 40 * H; t += 15 * 60e3) { xb.push(t); const st = M.stagesB(t); const fut = t > NOW; st.forEach((T, i) => s[i].push(fut ? null : T)); }
+  const proj = [[], [], [], [], []]; xb.forEach((t) => { const st = M.stagesB(t); st.forEach((T, i) => proj[i].push(t >= NOW - 15 * 60e3 ? T : null)); });
+  const series = names.map((n, i) => ({ name: n, color: COL[[1, 3, 2, 0, 6][i]], values: s[i] })).concat(names.map((n, i) => ({ name: n + '（預測）', color: COL[[1, 3, 2, 0, 6][i]], values: proj[i], dash: '4 4', width: 1.5 })));
+  legend($('#cryo-cool-lg'), names.map((n, i) => [COL[[1, 3, 2, 0, 6][i]], n]));
+  const xtb = []; for (let k = 0; k <= 40; k += 8) xtb.push([B_START + k * H, k + ' h']);
+  chart($('#cryo-cool'), { type: 'line', x: xb, series, log: true, yMin: 0.008, yMax: 400, yTicks: [[0.01, '10 mK'], [0.1, '100 mK'], [1, '1 K'], [10, '10 K'], [100, '100 K']], xTicks: xtb, tipFmt: fT, tipX: (t) => '降溫 ' + ((t - B_START) / H).toFixed(1) + ' h', spans: [{ x0: NOW, x1: B_START + 40 * H, label: '預測' }], marks: [{ x: B_START + 27 * H, label: '凝結混合氣', dy: 26 }], m: { l: 56 }, h: 220 });
+};
+REFRESH.cryo = () => {
+  const sA = M.stagesA(NOW), sB = M.stagesB(NOW), hb = M.bHours(NOW);
+  const nm = ['50 K 級', '4 K 級', 'Still', 'Cold plate', 'MXC'], nominal = [45, 3.3, 0.9, 0.1, 0.0125], cap = ['30 W @45 K', '1.5 W @4.2 K', '40 mW @1.2 K', '200 µW @140 mK', '19 µW @20 mK'];
+  const row = (T, i, warm) => `<tr><td>${nm[i]}</td><td class="num">${fT(T)}</td><td class="num faint">${fT(nominal[i])}</td><td class="faint">${cap[i]}</td><td>${warm ? stBadge('info', '降溫中') : stBadge('good', '正常')}</td></tr>`;
+  $('#cryo-a').innerHTML = `<table><tr><th>溫層</th><th class="num">目前</th><th class="num">基準</th><th>冷量（規格）</th><th>狀態</th></tr>${sA.map((T, i) => row(T, i, false)).join('')}</table>`;
+  const phases = [['預冷（脈衝管）', 0, 24], ['4 K 穩定', 24, 27], ['混合氣凝結', 27, 30], ['循環降溫', 30, 38], ['基礎溫度', 38, 40]];
+  const ph = phases.find((p) => hb >= p[1] && hb < p[2]) || phases[phases.length - 1];
+  $('#cryo-b').innerHTML = `<div style="display:flex;justify-content:space-between;font-size:12.5px" class="muted"><span>階段：<b style="color:var(--text)">${ph[0]}</b></span><span>${hb.toFixed(1)} / 約 38 h</span></div>
+    <div class="progress" style="margin:6px 0 10px"><div style="width:${clamp(hb / 38, 0, 1) * 100}%"></div></div>
+    <table><tr><th>溫層</th><th class="num">目前</th><th class="num">目標</th><th>狀態</th></tr>${sB.map((T, i) => `<tr><td>${nm[i]}</td><td class="num">${fT(T)}</td><td class="num faint">${fT(nominal[i])}</td><td>${T < nominal[i] * 1.15 ? stBadge('good', '到達') : stBadge('info', '降溫中')}</td></tr>`).join('')}</table>`;
+  const L = M.loads(NOW), trap = pdmById.trap.c, sc = pdmById.scroll.c;
+  const tr = (a) => `<tr><td>${a[0]}</td><td class="num">${a[1]}</td><td class="num">${a[2]}</td><td>${a[3]}</td></tr>`;
+  $('#cryo-ghs').innerHTML = `<table><tr><th>項目</th><th class="num">系統 A</th><th class="num">系統 B</th><th>說明</th></tr>${[
+    ['OVC 真空', '2.1×10⁻⁶ mbar', '3.4×10⁻⁶ mbar', stBadge('good')],
+    ['Still 抽氣壓', '0.38 mbar', hb > 27 ? '0.52 mbar' : '—', stBadge('good')],
+    ['凝結壓力', trap.cur.toFixed(0) + ' mbar', hb > 27 ? '610 mbar' : '—', stBadge('warn', 'A 上升中')],
+    ['³He 流量', '0.62 mmol/s', hb > 27 ? '0.71 mmol/s' : '—', stBadge('good')],
+    ['渦卷泵基礎壓力', sc.cur.toExponential(1) + ' mbar', '1.9e-2 mbar', stBadge('warn', 'A 尖封磨耗')],
+    ['壓縮機用電', f1(L.ptA) + ' kW', f1(L.ptB) + ' kW', stBadge('good')],
+    ['壓縮機 高 / 低壓', '19.8 / 7.1 bar', '20.1 / 6.9 bar', stBadge('good')],
+    ['冷卻水 入 / 出', f1(CW_SET + 0.5) + ' / ' + f1(CW_SET + 0.5 + L.ptA * 0.95 / 0.823) + ' °C', f1(CW_SET + 0.5) + ' / ' + f1(CW_SET + 0.5 + L.ptB * 0.95 / 0.823) + ' °C', '上限 27 °C 入水'],
+  ].map(tr).join('')}</table>`;
+  $('#cryo-inv').innerHTML = `<table><tr><th>項目</th><th class="num">存量</th><th class="num">用量</th><th>狀態</th></tr>
+    <tr><td>³He/⁴He 混合氣（A）</td><td class="num">約 52 L STP · 全在系統內</td><td class="num">0（密閉循環）</td><td>${stBadge('good')}</td></tr>
+    <tr><td>³He/⁴He 混合氣（B）</td><td class="num">約 30 L STP</td><td class="num">0</td><td>${stBadge('good')}</td></tr>
+    <tr><td>液氮（冷阱用，230 L 杜瓦）</td><td class="num">148 L（64%）</td><td class="num">約 9 L/日</td><td>${stBadge('good', '16 天後補充')}</td></tr>
+    <tr><td>高純氦氣 6.0（壓縮機補氣）</td><td class="num">2 瓶</td><td class="num">每季 1 次</td><td>${stBadge('good')}</td></tr>
+    <tr><td>吸附器備品</td><td class="num">1 組</td><td class="num">—</td><td>${stBadge('good', 'A 回溫時用')}</td></tr>
+    <tr><td>渦卷泵尖封組</td><td class="num">0 組</td><td class="num">—</td><td>${stBadge('warn', '需請購（交期 3 週）')}</td></tr>
+    <tr><td>UPS 電池</td><td class="num">0</td><td class="num">32 顆 / 4–5 年</td><td>${stBadge('warn', '下半年編列')}</td></tr></table>`;
+};
+
+const STACK = [['pt', '脈衝管壓縮機'], ['chiller', '冷卻水機 + 泵'], ['ghs', '氣體處理 GHS'], ['elec', '控制電子'], ['srv', '伺服器 / 解碼 / 網路'], ['crac', '精密空調'], ['ups', 'UPS 損耗'], ['misc', '照明 / 壓縮空氣 / 其他']];
+const TOU = (t) => { const x = hod(t); return x >= 7.5 && x < 22.5 ? 4.44 : 1.98; };
+function monthStats() {
+  const d0 = new Date(NOW); const mStart = new Date(d0.getFullYear(), d0.getMonth(), 1).getTime();
+  let e = 0, cost = 0, peak = 0, peakT = 0; const dem = [];
+  for (let t = mStart; t < NOW; t += 15 * 60e3) { const p = M.total(t); e += p * 0.25; cost += p * 0.25 * TOU(t); dem.push([t, p]); if (p > peak) { peak = p; peakT = t; } }
+  const days = (NOW - mStart) / D; const dim = new Date(d0.getFullYear(), d0.getMonth() + 1, 0).getDate();
+  return { mStart, e, cost, peak, peakT, dem, days, dim };
+}
+BUILD.ems = () => {
+  const xs = []; for (let t = NOW0 - D; t <= NOW0; t += 10 * 60e3) xs.push(t);
+  const Ls = xs.map((t) => M.loads(t));
+  const xt = []; for (let k = 0; k <= 24; k += 3) { const t = NOW0 - D + k * H; xt.push([t, fmtHM(t)]); }
+  const series = STACK.map(([k, n], i) => ({ name: n, color: COL[i], values: Ls.map((L) => L[k]) }));
+  legend($('#ems-stack-lg'), STACK.map(([k, n], i) => [COL[i], n]), true);
+  const spans = []; for (let t = NOW0 - D; t < NOW0; t += 30 * 60e3) { if (TOU(t) < 3) spans.push({ x0: t, x1: Math.min(NOW0, t + 30 * 60e3), fill: 'rgba(140,170,220,.05)' }); }
+  chart($('#ems-stack'), { type: 'stack', x: xs, series, xTicks: xt, yMin: 0, yMax: 70, tipFmt: (v) => f1(v) + ' kW', spans, h: 260, marks: B_START > NOW0 - D ? [{ x: B_START, label: '系統 B 開始降溫' }] : [] });
+  // 每日 30 天
+  const cats = [], vA = [], op = []; for (let k = 29; k >= 0; k--) { const t0 = NOW0 - (k + 1) * D; let e = 0; for (let t = t0; t < t0 + D; t += 30 * 60e3) e += M.total(t) * 0.5; cats.push(fmtMD(t0 + D)); vA.push(e); op.push(M.bOn(t0 + D / 2) ? 1 : 0.45); }
+  chart($('#ems-daily'), { type: 'bar', cats, series: [{ name: '用電', color: COL[0], values: vA, opac: op }], valFmt: f0, unit: ' kWh', labelEvery: 7, yFmt: (v) => (v / 1000) + 'k', h: 210, extraTip: (i) => [[null, '系統 B', op[i] === 1 ? '運轉' : '回溫 / 未運轉']] });
+  // 12 個月
+  const Tm = [16.1, 16.5, 18.6, 22.3, 25.6, 27.9, 29.4, 29.1, 27.7, 24.9, 21.8, 17.9];
+  const mc = [], mv = []; const now = new Date(NOW);
+  for (let k = 11; k >= 0; k--) { const d = new Date(now.getFullYear(), now.getMonth() - k, 1); const mi = d.getMonth(); const dim = new Date(d.getFullYear(), mi + 1, 0).getDate();
+    const bOn = k === 0 ? 0.92 : (k === 1 ? 0.3 : 1); const ptW = 11.6 * (1 + bOn) * 0.95 + 0.3 * (1.36 + (bOn ? 1.5 : 0.38));
+    const cop = 3.80 - 0.052 * (Tm[mi] - 20) - 0.12; const base = 11.6 * (1 + bOn) + ptW / cop + 1.38 + 1.36 + 1.5 * bOn + 0.38 * (1 - bOn) + 4.4 + 0.86 + 2.4 + 4.6 + (Tm[mi] - 20) * 0.08 + 0.55 + 1.1;
+    mc.push((mi + 1) + '月'); mv.push(base * 24 * dim / 1000 * (k === 0 ? 1 : 1)); }
+  chart($('#ems-month'), { type: 'bar', cats: mc, series: [{ name: '月用電', color: COL[0], values: mv, opac: mv.map((_, i) => i === 11 ? 0.45 : 1) }], valFmt: (v) => v.toFixed(1), unit: ' MWh', h: 210, extraTip: (i) => [[null, '月均室外', Tm[(new Date(now.getFullYear(), now.getMonth() - (11 - i), 1)).getMonth()] + ' °C']].concat(i === 11 ? [[null, '註', '本月為月底預估']] : []) });
+  // 需量
+  const ms = monthStats(); const dx = ms.dem.map((d) => d[0]), dv = ms.dem.map((d) => d[1]);
+  const dxt = []; for (let t = ms.mStart; t <= NOW; t += D) dxt.push([t, fmtMD(t)]);
+  chart($('#ems-demand'), { type: 'line', x: dx, xMax: Math.max(NOW, ms.mStart + D), series: [{ name: '15 分鐘需量', color: COL[0], values: dv }], yMin: 0, yMax: 85, xTicks: dxt, tipFmt: (v) => f1(v) + ' kW', thresholds: [{ v: 80, label: '契約容量 80 kW', color: '#dc3c3d' }, { v: 68, label: '警戒 68 kW', color: '#fbb315' }], h: 210 });
+};
+REFRESH.ems = () => {
+  const L = M.loads(NOW), tot = M.total(NOW), ms = monthStats();
+  let eDay = 0, cDay = 0; for (let t = NOW - D; t < NOW; t += 15 * 60e3) { const p = M.total(t); eDay += p * 0.25; cDay += p * 0.25 * TOU(t); }
+  $('#ems-kpis').innerHTML = [
+    ['即時總用電', f1(tot), 'kW', `核心 ${f1(L.pt + L.ghs + L.elec + L.srv)} · 附屬 ${f1(tot - (L.pt + L.ghs + L.elec + L.srv))} kW`],
+    ['本月最高需量', f1(ms.peak), 'kW', `${fmtMDHM(ms.peakT)} · 契約 80 kW`],
+    ['過去 24 小時', f0(eDay), 'kWh', `電費約 NT$ ${f0(cDay)}`],
+    ['本月至今', f0(ms.e), 'kWh', `月底預估 ${f0(ms.e / ms.days * ms.dim)} kWh`],
+    ['平均電價', (cDay / eDay).toFixed(2), 'NT$/kWh', '負載 24 小時平穩，離峰占比約 38%'],
+    ['Q-PUE', M.qpue(NOW).toFixed(2), '', '附屬設施用電 ÷ 核心 = ' + ((M.qpue(NOW) - 1) * 100).toFixed(0) + '%'],
+  ].map(([k, v, u, d]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}<small>${u}</small></div><div class="d">${d}</div></div>`).join('');
+  const cs = $('#ems-share'); const order = STACK.map(([k, n], i) => [n, L[k], COL[i]]).sort((a, b) => b[1] - a[1]);
+  if (!cs.__c) cs.__c = chart(cs, { type: 'bar', horizontal: true, cats: [], series: [], h: 230, m: { l: 140, r: 46, t: 4, b: 4 }, unit: ' kW' });
+  cs.__c.o.cats = order.map((x) => x[0]); cs.__c.o.series = [{ name: '用電', colors: order.map((x) => x[2]), values: order.map((x) => x[1]) }]; cs.__c.o.yMax = 26; cs.__c.o.extraTip = (i) => [[null, '占比', (order[i][1] / tot * 100).toFixed(1) + '%']];
+  if (cs.closest('.view.on')) renderChart(cs.__c);
+  $('#ems-pq').innerHTML = `<table><tr><th>項目</th><th class="num">數值</th><th>狀態</th></tr>
+    <tr><td>UPS 負載</td><td class="num">${f1(L.upsLoad)} kW / 72 kW（${(L.upsLoad / 72 * 100).toFixed(0)}%）</td><td>${stBadge('good')}</td></tr>
+    <tr><td>UPS 模式 / 效率</td><td class="num">雙轉換 · ${(100 * L.upsLoad / (L.upsLoad + L.ups)).toFixed(1)}%</td><td>${stBadge('good')}</td></tr>
+    <tr><td>預估備援時間</td><td class="num">17 分鐘（新品 22 分鐘）</td><td>${stBadge('warn', '電池老化')}</td></tr>
+    <tr><td>發電機</td><td class="num">150 kVA · 12 秒啟動 · 油量 86%</td><td>${stBadge('good')}</td></tr>
+    <tr><td>線電壓不平衡</td><td class="num">0.4%</td><td>${stBadge('good')}</td></tr>
+    <tr><td>電流 THD（MDP）</td><td class="num">7.8%</td><td>${stBadge('good', '< 8%')}</td></tr>
+    <tr><td>功率因數</td><td class="num">0.94</td><td>${stBadge('good')}</td></tr>
+    <tr><td>電壓驟降事件（30 天）</td><td class="num">1 次 · 0.18 s · −22%</td><td>${stBadge('info', 'UPS 承接')}</td></tr>
+    <tr><td>接地漏電流</td><td class="num">0.42 mA</td><td>${stBadge('good')}</td></tr></table>`;
+  const eF = ms.e / ms.days * ms.dim, cF = ms.cost / ms.days * ms.dim, demand = 80 * 223.6;
+  $('#ems-cost').innerHTML = `<table><tr><th>項目</th><th class="num">本月至今</th><th class="num">月底預估</th><th>說明</th></tr>
+    <tr><td>用電量</td><td class="num">${f0(ms.e)} kWh</td><td class="num">${f0(eF)} kWh</td><td class="muted">兩套系統；B 於 ${fmtMD(B_WARM)} 回溫換晶片、${fmtMD(B_START)} 起重新降溫</td></tr>
+    <tr><td>流動電費</td><td class="num">NT$ ${f0(ms.cost)}</td><td class="num">NT$ ${f0(cF)}</td><td class="muted">依半尖峰 / 離峰時段計</td></tr>
+    <tr><td>基本電費（契約 80 kW）</td><td class="num">—</td><td class="num">NT$ ${f0(demand)}</td><td class="muted">最高需量 ${f1(ms.peak)} kW；契約可檢討降至 70 kW</td></tr>
+    <tr><td><b>電費合計</b></td><td class="num">—</td><td class="num"><b>NT$ ${f0(cF + demand)}</b></td><td class="muted">每位元·月約 NT$ ${f0((cF + demand) / 125)}</td></tr>
+    <tr><td>碳排（範疇二）</td><td class="num">${(ms.e * 0.474 / 1000).toFixed(2)} tCO₂e</td><td class="num">${(eF * 0.474 / 1000).toFixed(1)} tCO₂e</td><td class="muted">0.474 kgCO₂e/kWh（示意）</td></tr>
+    <tr><td>每個雲端任務用電</td><td class="num" colspan="2">約 ${(eF / (31 * 1450)).toFixed(2)} kWh / 任務（本月 ${f0(1450 * ms.days)} 個任務）</td><td class="muted">含待機與校準分攤</td></tr></table>`;
+};
+
+BUILD.eff = () => {
+  // COP 90 天（每 6 小時）
+  const xs = [], cop = [], clean = []; for (let t = NOW0 - 90 * D; t <= NOW0; t += D) { xs.push(t); let a = 0, b = 0; for (let k = 0; k < 24; k++) { a += M.cop(t - k * H); b += M.copClean(t - k * H); } cop.push(a / 24); clean.push(b / 24); }
+  const xt = []; for (let k = 90; k >= 0; k -= 15) { const t = NOW0 - k * D; xt.push([t, fmtMD(t)]); }
+  legend($('#eff-cop-lg'), [[COL[0], '實測 COP（日平均）'], [COL[2], '同室外溫度下的乾淨基準', true]]);
+  chart($('#eff-cop'), { type: 'line', x: xs, series: [{ name: '實測 COP（日平均）', color: COL[0], values: cop }, { name: '乾淨基準', color: COL[2], values: clean, dash: '5 4', width: 1.6 }], xTicks: xt, yMin: 3.0, yMax: 4.4, tipFmt: f2, tipX: fmtMD, h: 220 });
+  // 散佈：前 30 天 vs 近 7 天
+  const pOld = [], pNew = []; for (let t = NOW0 - 92 * D; t < NOW0 - 62 * D; t += 3 * H) pOld.push([M.tout(t), M.cop(t), t]); for (let t = NOW0 - 7 * D; t < NOW0; t += 2 * H) pNew.push([M.tout(t), M.cop(t), t]);
+  legend($('#eff-sc-lg'), [[COL[0], '90–60 天前'], [COL[1], '近 7 天']], true);
+  chart($('#eff-scatter'), { type: 'scatter', xr: [12, 28], yr: [2.9, 4.3], series: [{ name: '90–60 天前', color: COL[0], pts: pOld }, { name: '近 7 天', color: COL[1], pts: pNew }], lines: [{ f: (x) => 3.80 - 0.052 * (x - 20), color: '#9fb0c8', dash: '5 4' }], h: 220 });
+};
+function sankey(box) {
+  const L = M.loads(NOW), tot = M.total(NOW); const W = box.clientWidth || 900, Hh = 380; box.innerHTML = '';
+  const svg = sv('svg', { viewBox: `0 0 ${W} ${Hh}`, height: Hh, role: 'img', 'aria-label': '電到熱的能量流' }); box.appendChild(svg);
+  const sc = (Hh - 110) / tot; const gap = 7; let lastLbl = -99;
+  const loads = STACK.map(([k, n], i) => ({ k, n, v: L[k], c: COL[i] }));
+  const toW = { pt: 0.95, ghs: 0.3 }; // 進冷卻水比例
+  const dest = { water: 0, room: 0, out: 0 };
+  loads.forEach((l) => { const w = toW[l.k] || 0; l.water = l.v * w; if (l.k === 'chiller' || l.k === 'crac') { l.out = l.v; l.room = 0; l.water = 0; } else if (l.k === 'misc') { l.out = 0.35; l.room = l.v - 0.35; } else { l.out = 0; l.room = l.v - l.water; } dest.water += l.water; dest.room += l.room; dest.out += l.out; });
+  const x0 = 20, x1 = W * 0.36, x2 = W * 0.74, nw = 14;
+  // 左：市電
+  const leftH = tot * sc; const ly = 30;
+  svg.appendChild(sv('rect', { x: x0, y: ly, width: nw, height: leftH, rx: 3, fill: '#ffd166' }));
+  const tl = sv('text', { x: x0, y: ly - 8, fill: '#e8eef8', 'font-size': 12 }); tl.textContent = `市電 ${f1(tot)} kW`; svg.appendChild(tl);
+  // 中：各負載
+  let my = 20; const totalMidH = tot * sc + gap * (loads.length - 1); my = (Hh - totalMidH) / 2;
+  let lyCur = ly;
+  loads.forEach((l) => { l.y = my; l.h = l.v * sc; my += l.h + gap; });
+  // 右：熱的去向
+  const dsts = [{ k: 'water', n: '冷卻水迴路 → 冷卻水機排至室外', v: dest.water, c: '#4fa3ff' }, { k: 'room', n: '機房空氣 → 精密空調排至室外', v: dest.room, c: '#9fb0c8' }, { k: 'out', n: '冷卻水機與空調本身（直接排室外）', v: dest.out, c: '#6f819c' }];
+  let ry = (Hh - (tot * sc + gap * 2)) / 2; dsts.forEach((d) => { d.y = ry; d.h = d.v * sc; d.cur = ry; ry += d.h + gap; });
+  const flow = (xa, ya, ha, xb, yb, hb, col, tipRows) => {
+    const c1 = (xa + xb) / 2; const d = `M${xa},${ya} C${c1},${ya} ${c1},${yb} ${xb},${yb} L${xb},${yb + hb} C${c1},${yb + hb} ${c1},${ya + ha} ${xa},${ya + ha} Z`;
+    const p = sv('path', { d, fill: col, 'fill-opacity': 0.32 }); svg.appendChild(p);
+    p.addEventListener('mousemove', (e) => { p.setAttribute('fill-opacity', 0.6); showTip(e, tipRows[0], tipRows.slice(1)); }); p.addEventListener('mouseleave', () => { p.setAttribute('fill-opacity', 0.32); hideTip(); });
+  };
+  loads.forEach((l) => { flow(x0 + nw, lyCur, l.h, x1, l.y, l.h, l.c, [l.n, [l.c, '用電', f1(l.v) + ' kW'], [null, '占比', (l.v / tot * 100).toFixed(1) + '%']]); lyCur += l.h; });
+  loads.forEach((l) => {
+    svg.appendChild(sv('rect', { x: x1, y: l.y, width: nw, height: Math.max(1.5, l.h), rx: 2, fill: l.c }));
+    const ly2 = Math.max(l.y + l.h / 2 + 4, lastLbl + 14); lastLbl = ly2; const t = sv('text', { x: x1 + nw + 6, y: ly2, fill: '#c9d4e6', 'font-size': 11.5 }); t.textContent = `${l.n} ${f1(l.v)}`; svg.appendChild(t);
+    let yy = l.y; ['water', 'room', 'out'].forEach((k) => { const v = l[k]; if (v <= 0.01) return; const d = dsts.find((x) => x.k === k); const h = v * sc; flow(x1 + nw + 150, yy, h, x2, d.cur, h, d.c, [l.n + ' → ' + d.n.split(' ')[0], [d.c, '熱', f1(v) + ' kW']]); yy += h; d.cur += h; });
+  });
+  dsts.forEach((d) => { svg.appendChild(sv('rect', { x: x2, y: d.y, width: nw, height: d.h, rx: 3, fill: d.c })); const t = sv('text', { x: x2 + nw + 8, y: d.y + d.h / 2 - 2, fill: '#e8eef8', 'font-size': 12 }); t.textContent = d.n.split(' ')[0] + ' ' + f1(d.v) + ' kW'; svg.appendChild(t); const t2 = sv('text', { x: x2 + nw + 8, y: d.y + d.h / 2 + 13, fill: '#8193ad', 'font-size': 11 }); t2.textContent = d.n.split(' ').slice(1).join(' '); svg.appendChild(t2); });
+  const cwOut = CW_SET + 0.5 + L.ptA * 0.95 / 0.823;
+  const t3 = sv('text', { x: x2 + nw + 8, y: dsts[0].y + dsts[0].h / 2 + 28, fill: '#8ee3ef', 'font-size': 11 }); t3.textContent = `其中壓縮機回水 ${f1(cwOut)} °C，可回收約 ${f1(dest.water * 0.35)} kW`; svg.appendChild(t3);
+  const t4 = sv('text', { x: x0, y: Hh - 6, fill: '#e0c08a', 'font-size': 11.5 }); t4.textContent = '對照：兩台 MXC 實際抽走的熱只有約 0.00004 kW（數十 µW）'; svg.appendChild(t4);
+}
+REFRESH.eff = () => {
+  const L = M.loads(NOW), tot = M.total(NOW), cop = M.cop(NOW);
+  const crCop = L.roomHeat / (L.crac - 0.58 - 0.9);
+  $('#eff-kpis').innerHTML = [
+    ['冷卻水機 COP', cop.toFixed(2), '', `乾淨基準 ${M.copClean(NOW).toFixed(2)} · 室外 ${f1(M.tout(NOW))} °C`],
+    ['精密空調 COP', crCop.toFixed(2), '', `除濕再熱 0.9 kW 另計`],
+    ['Q-PUE', M.qpue(NOW).toFixed(2), '', '目標 ≤ 1.30'],
+    ['排入冷卻水的熱', f1(L.heatW), 'kW', `供水 ${f1(CW_SET)} °C · 回水約 ${f1(CW_SET + L.heatW / 3.35)} °C`],
+    ['可回收熱', f1(L.heatW * 0.35), 'kW', '壓縮機出水 30 °C 以上段'],
+    ['MXC 冷量的比功率', ((L.ptA + L.ghsA) * 1e3 / 19e-6 / 1e8).toFixed(1), '×10⁸ W/W', '系統 A：每 1 W 冷量要約 ' + ((L.ptA + L.ghsA) * 1e3 / 19e-6 / 1e8).toFixed(0) + ' 億 W 電'],
+  ].map(([k, v, u, d]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}<small>${u}</small></div><div class="d">${d}</div></div>`).join('');
+  sankey($('#eff-sankey'));
+  const inA = L.ptA + L.ghsA;
+  const rows = [['50 K 級（脈衝管一級）', 30, 45], ['4 K 級（脈衝管二級）', 1.5, 4.2], ['Still', 40e-3, 1.2], ['Cold plate', 200e-6, 0.14], ['MXC', 19e-6, 0.02]];
+  const fP = (w) => w >= 1 ? w + ' W' : w >= 1e-3 ? (w * 1e3) + ' mW' : (w * 1e6) + ' µW';
+  $('#eff-cryo').innerHTML = `<table><tr><th>溫層</th><th class="num">冷量（規格）</th><th class="num">比功率 W電/W冷</th><th class="num">卡諾極限</th><th class="num">相對卡諾</th></tr>` +
+    rows.map(([n, q, T]) => { const sp = inA * 1000 / q, car = (300 - T) / T; return `<tr><td>${n}</td><td class="num">${fP(q)} @ ${T >= 1 ? T + ' K' : T * 1000 + ' mK'}</td><td class="num">${sp >= 1e4 ? sp.toExponential(1).replace('e+', '×10^') : f0(sp)}</td><td class="num">${car >= 1e4 ? car.toExponential(1).replace('e+', '×10^') : car.toFixed(car < 10 ? 1 : 0)}</td><td class="num">${(car / sp * 100).toPrecision(2)}%</td></tr>`; }).join('') +
+    `</table><p class="muted" style="font-size:12px;margin:8px 0 0">以系統 A 壓縮機＋GHS 輸入 ${f1(inA)} kW 計（每級都用全部輸入，所以是上限比較）。重點：低溫級的冷量非常貴，所以佈線與衰減器的熱負載要先在設計時壓低。</p>`;
+  const cwRet = CW_SET + L.heatW / (0.4 * 4.186 * 2);
+  $('#eff-loop').innerHTML = `<table><tr><th>項目</th><th class="num">數值</th><th>判讀</th></tr>
+    <tr><td>供水設定</td><td class="num">${f1(CW_SET)} °C</td><td>${stBadge('warn', '偏低，可提高')}</td></tr>
+    <tr><td>壓縮機入水上限</td><td class="num">27 °C</td><td class="muted">廠商規格</td></tr>
+    <tr><td>總流量</td><td class="num">48 L/min（2 台 × 11.8 + 旁通）</td><td>${stBadge('good')}</td></tr>
+    <tr><td>迴路回水</td><td class="num">${f1(cwRet)} °C</td><td class="muted">混合後</td></tr>
+    <tr><td>壓縮機 A 出水</td><td class="num">${f1(CW_SET + 0.5 + L.ptA * 0.95 / 0.823)} °C</td><td class="muted">可回收熱源</td></tr>
+    <tr><td>泵功率</td><td class="num">1.38 kW</td><td class="muted">定頻；可改變頻</td></tr>
+    <tr><td>蓄冷槽</td><td class="num">1.2 m³ · 可撐約 ${(1200 * 4.186 * 6 / L.heatW / 60).toFixed(0)} 分鐘</td><td>${stBadge('good', '覆蓋 CH 切換')}</td></tr></table>`;
+  const chElec = L.heatW / cop; const kwh = (kw) => kw * 8760;
+  const ops = [
+    ['提高冷卻水供水溫度 18 → 23 °C', '入水上限 27 °C，保留 4 °C 裕度；冷卻水機 COP 約 +14%', chElec * (1 - 1 / 1.14), '低', '設定變更；先試 21 °C 觀察一週壓縮機油溫'],
+    ['清洗 CH-1 冷凝器', `COP 由 ${cop.toFixed(2)} 回到 ${M.copClean(NOW).toFixed(2)}`, L.heatW / cop - L.heatW / M.copClean(NOW), '低', '切換 CH-2 後進行，不影響運轉'],
+    ['壓縮機排熱回收 → 空調除濕再熱', '以 30 °C 以上的回水取代 0.9 kW 電熱再熱', 0.9, '中', '加一組板式熱交換器與三通閥'],
+    ['冷卻水泵改變頻', '依壓縮機實際需求調流量', 0.45, '中', '需確認最低流量 8 L/min 聯鎖'],
+    ['系統 B 待機時關閉 AWG 輸出與風扇降速', '降溫期間 ~2 天、每年約 6 次', 0.35 * 12 * 6 / 8760 * 24, '低', '寫入降溫程序 SOP'],
+    ['契約容量 80 → 70 kW', '最高需量 ' + f1(monthStats().peak) + ' kW；同時降溫兩套時需錯開', 0, '低', '只省基本電費（約 NT$ 2.7 萬 / 年）'],
+    ['UPS 改 ECO 模式（不建議）', '效率 +3%，但市電擾動會直達精密直流源與 AWG', 0, '—', '量子控制電子對電壓擾動敏感，維持雙轉換'],
+  ];
+  $('#eff-ops').innerHTML = `<table><tr><th>措施</th><th>依據</th><th class="num">平均省電</th><th class="num">年省電</th><th class="num">年省電費</th><th class="num">年減碳</th><th>投資</th><th>備註</th></tr>` +
+    ops.map(([a, b, kw, inv, n]) => `<tr><td>${a}</td><td class="muted">${b}</td><td class="num">${kw ? f2(kw) + ' kW' : '—'}</td><td class="num">${kw ? f0(kwh(kw)) + ' kWh' : '—'}</td><td class="num">${kw ? 'NT$ ' + f0(kwh(kw) * 3.4) : '—'}</td><td class="num">${kw ? (kwh(kw) * 0.474 / 1000).toFixed(1) + ' t' : '—'}</td><td>${inv}</td><td class="muted">${n}</td></tr>`).join('') +
+    `<tr><td><b>合計（前五項）</b></td><td></td><td class="num"><b>${f2(ops.slice(0, 5).reduce((a, o) => a + o[2], 0))} kW</b></td><td class="num"><b>${f0(kwh(ops.slice(0, 5).reduce((a, o) => a + o[2], 0)))} kWh</b></td><td class="num"><b>NT$ ${f0(kwh(ops.slice(0, 5).reduce((a, o) => a + o[2], 0)) * 3.4)}</b></td><td class="num"><b>${(kwh(ops.slice(0, 5).reduce((a, o) => a + o[2], 0)) * 0.474 / 1000).toFixed(1)} t</b></td><td></td><td class="muted">約占總用電 ${(ops.slice(0, 5).reduce((a, o) => a + o[2], 0) / tot * 100).toFixed(1)}%</td></tr></table>`;
+};
+
+let selPdm = 'trap';
+BUILD.pdm = () => {
+  const sorted = PDM.slice().sort((a, b) => a.c.rul - b.c.rul);
+  const rulTxt = (p) => p.c.rul === Infinity || p.c.rul > 3650 ? '> 1 年' : p.c.rul > 365 ? (p.c.rul / 365).toFixed(1) + ' 年' : Math.round(p.c.rul) + ' 天';
+  const rangeTxt = (p) => p.c.rul > 365 || p.c.rul === Infinity ? '' : `${Math.round(p.c.rulLo)}–${p.c.rulHi === Infinity ? '∞' : Math.round(p.c.rulHi)} 天`;
+  $('#pdm-table').innerHTML = `<table><tr><th>資產</th><th>元件</th><th>退化指標</th><th class="num">目前</th><th class="num">門檻</th><th class="num">趨勢 / 日</th><th>健康度</th><th class="num">剩餘壽命</th><th class="num">80% 區間</th><th>狀態</th></tr>` +
+    sorted.map((p) => `<tr class="click" data-id="${p.id}"><td>${p.asset}</td><td class="muted">${p.comp}</td><td class="muted">${p.ind}</td><td class="num">${p.fmt(p.c.cur)} ${p.unit}</td><td class="num faint">${p.thrLow ? '≥ ' : '≤ '}${p.fmt(p.thr)}</td><td class="num">${p.log ? '+' + ((Math.exp(p.c.slope) - 1) * 100).toFixed(2) + '%' : (p.c.slope >= 0 ? '+' : '') + (Math.abs(p.c.slope) < 0.01 ? p.c.slope.toFixed(4) : p.c.slope.toFixed(2))}</td><td><div style="display:flex;align-items:center;gap:8px"><div class="bar-in" style="width:70px"><div style="width:${p.c.health}%;background:${STAT[p.c.st]}"></div></div><span class="num">${p.c.health}</span></div></td><td class="num">${rulTxt(p)}</td><td class="num faint">${rangeTxt(p)}</td><td>${stBadge(p.c.st, { good: '正常', warn: '90 天內', serious: '30 天內' }[p.c.st])}</td></tr>`).join('') + '</table>';
+  $('#pdm-table').querySelectorAll('tr.click').forEach((tr) => tr.onclick = () => { selPdm = tr.dataset.id; drawPdm(); });
+  const nS = PDM.filter((p) => p.c.st === 'serious').length, nW = PDM.filter((p) => p.c.st === 'warn').length;
+  $('#pdm-kpis').innerHTML = [
+    ['監測中的退化指標', PDM.length, '項', '12 個元件、7 類設備'],
+    ['30 天內需處理', nS, '項', stBadge('serious', '嚴重')],
+    ['90 天內需處理', nW, '項', stBadge('warn', '注意')],
+    ['計畫回溫窗口', fmtMD(NOW0 + 46 * D), '', '系統 A · 合併 4 項工作'],
+    ['省下的停機', '6', '天', '分開做需回溫 3 次，合併後 1 次'],
+    ['備品缺口', '1', '項', '渦卷泵尖封組（交期 3 週）'],
+  ].map(([k, v, u, d]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}<small>${u}</small></div><div class="d">${d}</div></div>`).join('');
+  CHARTS.push({ container: $('#pdm-chart'), o: {} });
+  drawPdm();
+  drawGantt();
+};
+function drawPdm() {
+  const p = pdmById[selPdm]; const c = p.c;
+  $('#pdm-table').querySelectorAll('tr.click').forEach((tr) => tr.classList.toggle('sel', tr.dataset.id === selPdm));
+  const horizon = 90; const xs = []; for (let d = -120; d <= horizon; d++) xs.push(NOW0 + d * D);
+  const hist = xs.map((t, i) => i <= 120 ? c.vals[i] : null);
+  const fit = xs.map((t, i) => { const d = i - 120; if (d < -60) return null; return c.inv(c.icpt + c.slope * d); });
+  if (p.id === 'turbo') xs.forEach((t, i) => { const d = i - 120; fit[i] = d < 0 ? null : c.inv(c.icpt + c.slope * d); });
+  const lo = xs.map((t, i) => { const d = i - 120; if (d < 0) return null; const s = c.slope - Math.sign(c.slope) * c.sigS; return c.inv(c.tr(c.cur) + s * d); });
+  const hi = xs.map((t, i) => { const d = i - 120; if (d < 0) return null; const s = c.slope + Math.sign(c.slope) * c.sigS; return c.inv(c.tr(c.cur) + s * d); });
+  const xt = []; for (let d = -120; d <= horizon; d += 30) xt.push([NOW0 + d * D, d === 0 ? '今天' : fmtMD(NOW0 + d * D)]);
+  const all = c.vals.concat([p.thr]); let yMin = Math.min(...all), yMax = Math.max(...all);
+  const pdv = (yMax - yMin) * 0.12; yMin -= pdv; yMax += pdv;
+  if (p.log) { yMin = Math.min(...all) * 0.7; yMax = p.thr * 1.6; }
+  const ch = CHARTS.find((x) => x.container.id === 'pdm-chart');
+  const marks = []; if (c.rul < horizon) marks.push({ x: NOW0 + c.rul * D, label: '預估到達門檻', color: 'rgba(241,138,89,.9)', dy: 44 });
+  ch.o = { type: 'line', x: xs, log: !!p.log, yMin, yMax, yTicks: p.log ? [[0.01, '1e-2'], [0.02, '2e-2'], [0.05, '5e-2'], [0.1, '1e-1'], [0.2, '2e-1']] : null,
+    series: [{ name: '實測', color: COL[0], values: hist }, { name: '趨勢 / 預測', color: COL[1], values: fit, dash: '5 4' }],
+    bands: [{ name: '80% 區間', lo, hi, fill: 'rgba(231,102,36,.14)' }],
+    thresholds: [{ v: p.thr, label: '門檻 ' + p.fmt(p.thr) + ' ' + p.unit, color: '#dc3c3d' }],
+    spans: [{ x0: NOW0, x1: NOW0 + horizon * D, label: '預測' }], marks, xTicks: xt, tipFmt: (v) => p.fmt(v) + ' ' + p.unit, tipX: fmtMD, h: 250, m: { l: 56 } };
+  renderChart(ch);
+  legend($('#pdm-lg'), [[COL[0], '實測（日平均）'], [COL[1], '趨勢與預測', true], ['rgba(231,102,36,.5)', '80% 區間'], ['#dc3c3d', '門檻', true]]);
+  $('#pdm-ch-title').textContent = `${p.asset} · ${p.ind}`;
+  $('#pdm-ch-note').textContent = p.unit ? '單位：' + p.unit : '';
+  const rul = c.rul > 3650 || c.rul === Infinity ? '> 1 年' : Math.round(c.rul) + ' 天（' + fmtMD(NOW0 + c.rul * D) + '）';
+  $('#pdm-detail').innerHTML = `<div class="hd"><h3>${p.asset}</h3>${stBadge(c.st)}</div>
+    <div class="kv"><div>元件</div><div>${p.comp}</div><div>指標</div><div>${p.ind}</div><div>目前</div><div>${p.fmt(c.cur)} ${p.unit}</div><div>門檻</div><div>${p.fmt(p.thr)} ${p.unit}</div><div>運轉資訊</div><div>${p.hrs}</div><div>健康度</div><div>${c.health} / 100</div><div>剩餘壽命</div><div>${rul}</div></div>
+    <h3 style="margin-top:14px">建議動作</h3><p style="margin:0;font-size:13px">${p.action}</p>
+    <h3 style="margin-top:14px">模型</h3><p class="muted" style="margin:0;font-size:12.5px">${p.log ? '對數尺度線性回歸（指數退化）' : p.id === 'turbo' ? '近 20 天斜率外推（退化加速中）' : p.linear ? '依運轉時數與廠商保養間隔' : '近 60 天線性回歸'}；區間由殘差估計。真實系統會再加上同型設備的歷史失效資料。</p>
+    <p style="margin:12px 0 0;font-size:12.5px">在 3D 模型中查看：<a href="peripherals.html#${p.d3}">peripherals.html#${p.d3}</a></p>`;
+}
+function drawGantt() {
+  const box = $('#pdm-gantt'); const W = box.clientWidth || 900; box.innerHTML = '';
+  const rows = [
+    ['系統 A · 冷阱再生', [[pdmById.trap.c.rul * 0.6, 0.3, 'warn', '暫停循環 6 h']]],
+    ['系統 A · 渦卷泵尖封', [[18, 0.2, 'warn', '切換備用泵']]],
+    ['系統 A · 計畫回溫（合併）', [[46, 4, 'serious', '回溫 + 換渦輪泵 + 吸附器 + 旋轉閥 + 補氦']]],
+    ['系統 A · 恢復服務', [[50, 1.5, 'info', '降溫 38 h + 校準']]],
+    ['系統 B · bring-up 校準', [[M.bHours(NOW) < 38 ? (38 - M.bHours(NOW)) / 24 : 0, 5, 'info', '頻率、π 脈衝、讀取、CZ']]],
+    ['CH-1 冷凝器清洗', [[7, 0.5, 'warn', '切換 CH-2']]],
+    ['精密空調濾網', [[pdmById.crac.c.rul * 0.8, 0.2, 'good', '']]],
+    ['UPS 放電測試 / 電池', [[60, 0.5, 'warn', '放電測試']]],
+    ['季度停電演練', [[62, 0.3, 'good', '']]],
+  ];
+  const m = { l: 190, r: 16, t: 26, b: 8 }, rh = 26; const Hh = m.t + rows.length * rh + m.b;
+  const svg = sv('svg', { viewBox: `0 0 ${W} ${Hh}`, height: Hh }); box.appendChild(svg);
+  const pw = W - m.l - m.r; const X = (d) => m.l + d / 90 * pw;
+  for (let d = 0; d <= 90; d += 7) { svg.appendChild(sv('line', { x1: X(d), x2: X(d), y1: m.t - 4, y2: Hh - m.b, stroke: 'rgba(140,170,220,.08)' })); if (d % 14 === 0) { const t = sv('text', { x: X(d), y: 14, 'text-anchor': 'middle', fill: '#8193ad', 'font-size': 11 }); t.textContent = fmtMD(NOW0 + d * D); svg.appendChild(t); } }
+  rows.forEach(([name, items], i) => {
+    const y = m.t + i * rh; const t = sv('text', { x: m.l - 10, y: y + 16, 'text-anchor': 'end', fill: '#c9d4e6', 'font-size': 12 }); t.textContent = name; svg.appendChild(t);
+    items.forEach(([d0, len, s, note]) => { const x = X(d0), w = Math.max(6, X(d0 + len) - x); const r = sv('rect', { x, y: y + 5, width: w, height: 15, rx: 4, fill: STAT[s], 'fill-opacity': 0.85 }); svg.appendChild(r);
+      if (note && w > 40 || note && x + w + 200 < W) { const tt = sv('text', { x: x + w + 6, y: y + 16, fill: '#8193ad', 'font-size': 11 }); tt.textContent = note; svg.appendChild(tt); }
+      r.addEventListener('mousemove', (e) => showTip(e, name, [[STAT[s], '開始', fmtMD(NOW0 + d0 * D)], [null, '天數', len < 1 ? Math.round(len * 24) + ' 小時' : len + ' 天'], [null, '內容', note || '—']])); r.addEventListener('mouseleave', hideTip); });
+  });
+  const nx = X(0); svg.appendChild(sv('line', { x1: nx, x2: nx, y1: m.t - 4, y2: Hh - m.b, stroke: '#38c6d9' }));
+}
+REFRESH.pdm = () => {};
+
+BUILD.alarm = () => {
+  $('#al-ilk').innerHTML = `<table><tr><th>條件</th><th>自動動作</th><th>執行位置</th><th>狀態</th></tr>` + ILK.map(([c, a, w, s]) => `<tr><td>${c}</td><td>${a}</td><td class="muted">${w}</td><td>${s === 'armed' ? stBadge('good', '已啟用') : stBadge('warn', '暫時旁路')}</td></tr>`).join('') + '</table>';
+  $('#al-log').innerHTML = `<table><tr><th>時間</th><th>等級</th><th>設備</th><th>事件</th><th>紀錄者</th></tr>` + EVENTS.slice().sort((a, b) => b[0] - a[0]).map(([t, s, d, m, who]) => `<tr><td class="num" style="text-align:left">${fmtMDHM(t)}</td><td>${stBadge(s)}</td><td>${d}</td><td>${m}</td><td class="muted">${who}</td></tr>`).join('') + '</table>';
+};
+REFRESH.alarm = () => { $('#al-active').innerHTML = activeAlarms().map((a) => `<div class="alarm ${a.s}">${stBadge(a.s, '')}<div class="m">${a.m}</div><div class="w">${fmtMDHM(a.t)}</div><div class="x">${a.dev} · ${a.x}</div></div>`).join(''); };
+
+BUILD.qpu = () => {
+  const ramp = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'];
+  const col = (t1) => ramp[clamp(Math.floor((t1 - 20) / 18), 0, 6)];
+  const hb = $('#q-heat'); hb.innerHTML = `<div class="heat" style="grid-template-columns:repeat(15,1fr)">${QUBITS.map((q) => `<div data-i="${q.i}" style="background:${col(q.t1)};color:${q.t1 > 74 ? 'rgba(255,255,255,.8)' : '#0b1424'}">${q.i}</div>`).join('')}</div>
+    <div class="scale">T1 <span>20</span><div class="ramp" style="background:linear-gradient(90deg,${ramp.join(',')})"></div><span>≥ 128 µs</span><span style="margin-left:auto">TLS 疑似：Q17、Q58、Q91</span></div>`;
+  hb.querySelectorAll('[data-i]').forEach((c) => { const q = QUBITS[+c.dataset.i]; c.addEventListener('mousemove', (e) => showTip(e, 'Q' + q.i, [[col(q.t1), 'T1', q.t1.toFixed(0) + ' µs'], [null, '讀取保真度', (q.ro * 100).toFixed(1) + '%'], [null, '頻率', q.freq.toFixed(3) + ' GHz']])); c.addEventListener('mouseleave', hideTip); });
+  const days = []; for (let k = -30; k <= 0; k++) days.push(k);
+  const xs = days.map((k) => NOW0 + k * D); const xt = []; for (let k = -30; k <= 0; k += 5) xt.push([NOW0 + k * D, fmtMD(NOW0 + k * D)]);
+  chart($('#q-t1'), { type: 'line', x: xs, series: [{ name: '中位數 T1', color: COL[0], values: days.map(M.t1Median) }], xTicks: xt, yMin: 50, yMax: 100, tipFmt: (v) => v.toFixed(1) + ' µs', tipX: fmtMD, marks: [{ x: WATER_EVT, label: '冷卻水中斷' }], h: 160 });
+  const mx = days.map((k) => { let s = 0, mxv = 0; for (let h = 0; h < 24; h++) { const v = M.mxcA(NOW0 + k * D - 12 * H + h * H); s += v; mxv = Math.max(mxv, v); } return mxv * 1000; });
+  chart($('#q-mxc'), { type: 'line', x: xs, series: [{ name: 'MXC 當日最高', color: COL[6], values: mx }], xTicks: xt, yMin: 8, yMax: 26, tipFmt: (v) => v.toFixed(1) + ' mK', tipX: fmtMD, marks: [{ x: WATER_EVT, label: '' }], h: 140 });
+  // 每日服務分配 14 天
+  const cats = [], svc = [], cal = [], idle = [], down = [];
+  for (let k = 13; k >= 0; k--) { const t = NOW0 - k * D; cats.push(fmtMD(t)); const evt = Math.abs((t - WATER_EVT) / D) < 0.6; const c = evt ? 3.6 : 1.4 + 0.2 * rnd(k); const dn = evt ? 2.1 : 0; const sv_ = (24 - c - dn) * (0.78 + 0.1 * rnd(k + 50)); svc.push(sv_); cal.push(c); down.push(dn); idle.push(24 - sv_ - c - dn); }
+  legend($('#q-use-lg'), [[COL[0], '執行任務'], [COL[2], '校準'], [COL[3], '閒置'], [COL[7], '停機']], true);
+  chart($('#q-use'), { type: 'bar', cats, series: [{ name: '執行任務', color: COL[0], values: svc }, { name: '校準', color: COL[2], values: cal }, { name: '閒置', color: COL[3], values: idle }, { name: '停機', color: COL[7], values: down }], yMax: 24, valFmt: f1, unit: ' h', labelEvery: 2, h: 220 });
+  $('#q-cal').innerHTML = `<table><tr><th>項目</th><th>頻率</th><th>上次</th><th>結果</th></tr>
+    <tr><td>完整校準（頻率、π 脈衝、DRAG、讀取、CZ）</td><td>每日 03:00</td><td>${fmtMD(NOW0)} 03:42</td><td>${stBadge('good', '102/105 通過')}</td></tr>
+    <tr><td>快速追蹤（頻率漂移、讀取閾值）</td><td>每 4 小時</td><td>${fmtHM(NOW0 - (hod(NOW0) % 4) * H)}</td><td>${stBadge('good')}</td></tr>
+    <tr><td>隨機基準測試（RB）</td><td>每日</td><td>${fmtMD(NOW0)}</td><td>${stBadge('good', '1Q 0.04% · CZ 0.62%')}</td></tr>
+    <tr><td>TLS 掃描</td><td>每週</td><td>${fmtMD(NOW0 - 2 * D)}</td><td>${stBadge('warn', 'Q17、Q58、Q91 停用')}</td></tr>
+    <tr><td>系統 B bring-up</td><td>降溫完成後</td><td>—</td><td>${stBadge('info', '排程中')}</td></tr></table>`;
+};
+REFRESH.qpu = () => {
+  const ro = QUBITS.map((q) => q.ro).sort((a, b) => a - b), t1 = QUBITS.map((q) => q.t1).sort((a, b) => a - b);
+  $('#q-kpis').innerHTML = [
+    ['可用位元（系統 A）', '102', '/ 105', '3 顆 TLS 停用'],
+    ['中位數 T1', t1[52].toFixed(0), 'µs', '30 天平均 ' + (Array.from({ length: 30 }, (_, k) => M.t1Median(-k)).reduce((a, b) => a + b) / 30).toFixed(0) + ' µs'],
+    ['中位數讀取保真度', (ro[52] * 100).toFixed(1), '%', '最差 ' + (ro[0] * 100).toFixed(1) + '%'],
+    ['CZ 錯誤率中位數', '0.62', '%', '1Q 閘 0.04%'],
+    ['今日任務', f0(1450 * (hod(NOW) / 24) + 40), '個', `佇列 ${Math.round(6 + 18 * M.util(NOW))} 個 · 平均等待 4.2 分`],
+    ['30 天可用率', '97.4', '%', '計畫停機不計；11/21 事件 2.1 h'],
+  ].map(([k, v, u, d]) => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}<small>${u}</small></div><div class="d">${d}</div></div>`).join('');
+};
+
+BUILD.plan = () => {
+  $('#pl-kpi').innerHTML = `<table><tr><th>指標</th><th>定義</th><th>目標</th></tr>
+    <tr><td>Q-PUE</td><td class="muted">總用電 ÷（壓縮機 + GHS + 控制電子 + 伺服器）</td><td>≤ 1.30</td></tr>
+    <tr><td>冷卻水機 COP</td><td class="muted">排入冷卻水的熱 ÷ 冷卻水機用電（含泵）</td><td>≥ 3.6（20 °C 室外）</td></tr>
+    <tr><td>低溫比功率</td><td class="muted">低溫系統輸入電 ÷ 該級冷量</td><td>追蹤趨勢</td></tr>
+    <tr><td>服務可用率</td><td class="muted">可接任務時間 ÷（總時間 − 計畫停機）</td><td>≥ 97%</td></tr>
+    <tr><td>每任務用電</td><td class="muted">月用電 ÷ 月任務數</td><td>追蹤趨勢</td></tr>
+    <tr><td>健康度</td><td class="muted">指標距門檻的比例 × 0.6 + 剩餘壽命（年化）× 0.4</td><td>≥ 60</td></tr>
+    <tr><td>剩餘壽命 RUL</td><td class="muted">退化趨勢外推到門檻的天數，附 80% 區間</td><td>&gt; 下次窗口</td></tr>
+    <tr><td>MTTR / MTBF</td><td class="muted">平均修復時間 / 平均故障間隔（依工單）</td><td>追蹤趨勢</td></tr></table>`;
+  $('#pl-mod').innerHTML = `<table><tr><th>模組</th><th>主要內容</th><th>使用者</th></tr>
+    <tr><td>總覽</td><td class="muted">平面圖、即時狀態、告警</td><td>值班、主管</td></tr>
+    <tr><td>低溫與設備</td><td class="muted">溫層、壓力、流量、降溫進度、耗材</td><td>低溫工程</td></tr>
+    <tr><td>EMS</td><td class="muted">分項計量、需量、電費、碳排、電力品質</td><td>設施、財務、ESG</td></tr>
+    <tr><td>冷熱電效率</td><td class="muted">能量流、COP、排熱回收、節能機會</td><td>設施工程</td></tr>
+    <tr><td>預測維護</td><td class="muted">健康度、RUL、維護窗口排程、備品</td><td>維護、低溫工程</td></tr>
+    <tr><td>告警與聯鎖</td><td class="muted">分級告警、聯鎖狀態、事件紀錄</td><td>值班</td></tr>
+    <tr><td>量子效能與服務</td><td class="muted">T1、保真度、校準、可用率；與設施事件對照</td><td>量子工程、服務營運</td></tr></table>`;
+  $('#pl-phase').innerHTML = `<table><tr><th>階段</th><th>內容</th><th>時程</th></tr>
+    <tr><td>一、看得到</td><td class="muted">接齊設備資料、分項電表、告警通報、本儀表板</td><td>3 個月</td></tr>
+    <tr><td>二、算得清</td><td class="muted">EMS 報表、電費與碳排、COP / Q-PUE 基準線、事件關聯</td><td>+3 個月</td></tr>
+    <tr><td>三、預測</td><td class="muted">退化模型、RUL、維護窗口最佳化、備品預測</td><td>+6 個月（需累積資料）</td></tr>
+    <tr><td>四、擴充</td><td class="muted">多系統 / 1,000 位元級：壓縮機群、集中供電、需量預測與啟動排序</td><td>依擴建時程</td></tr></table>`;
+};
+REFRESH.plan = () => {};
+
+/* ================================================================
+ * 8. 更新迴圈
+ * ================================================================ */
+function refresh() {
+  const id = (document.querySelector('.view.on') || {}).id; if (!id) return;
+  const k = id.slice(2); if (REFRESH[k]) REFRESH[k]();
+  $('#hdr-time').textContent = new Date(NOW).toLocaleString('zh-TW', { hour12: false });
+}
+setInterval(() => { NOW = Date.now(); refresh(); }, 3000);
+addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+showTab(location.hash.slice(1) || 'overview');
+</script>
+</body>
+</html>
