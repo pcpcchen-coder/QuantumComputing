@@ -76,6 +76,10 @@
     - 所有數值由頁內模型依時間計算、彼此連動（例如壓縮機排熱 → 冷卻水 → 冷卻水機 COP → 用電；冷卻水中斷 → MXC 升溫 → T1 下降），每 3 秒更新；數值為依公開規格建立的示意資料，不是實測值
     - 單一 HTML 檔，不需外部程式庫，離線可用
 
+18. 量子電腦與周邊設備的規格與標準（網頁整理）：[`animations/standards.html`](animations/standards.html)（線上版 https://pcpcchen-coder.github.io/QuantumComputing/animations/standards.html）
+    - 分四層整理目前在討論的規格與標準：量子專屬標準組織（ISO/IEC JTC 3、CEN-CENELEC JTC 22、IEEE P3329／P3120／P7131、ETSI）、產業聯盟（OCP 量子工作流 2026 年 4 月白皮書）、廠商與場域規格（D-Wave、LRZ／IQM）、借用的既有標準（資料中心、電壓驟降、漏電流、電磁相容、低溫安全）
+    - 可依分類篩選；另列「還沒有人定義的部分」與本 repo 的對應文件，以及對我們的意義
+
 ---
 
 ## 3D 動畫 ↔ PPT 簡報對照
@@ -120,6 +124,7 @@ python3 slides/build/anim_ppt_map.py
 | [`quantum-basics.html`](https://pcpcchen-coder.github.io/QuantumComputing/animations/quantum-basics.html)：量子理論基礎 6 堂課（2D 互動） | 6 | [`basic-circuits.pptx`](slides/output/basic-circuits.pptx) | ✅ 全部有 |
 | [`qc-ops.html`](https://pcpcchen-coder.github.io/QuantumComputing/animations/qc-ops.html) | —（沒有場景代號） | 目前沒有簡報連結 | — |
 | [`shor-15.html`](https://pcpcchen-coder.github.io/QuantumComputing/animations/shor-15.html) | —（沒有場景代號） | 有連結 | ✅ |
+| [`standards.html`](https://pcpcchen-coder.github.io/QuantumComputing/animations/standards.html) | —（沒有場景代號） | 目前沒有簡報連結 | — |
 
 ### 場景 → 投影片頁碼
 

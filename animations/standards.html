@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>量子電腦規格與標準</title>
+<style>
+:root { --bg:#070c16; --card:#0f1a2e; --card2:#13223a; --line:rgba(140,170,220,.22); --text:#e8eef8; --muted:#9fb0c8;
+  --gold:#e0a54a; --teal:#38c6d9; --green:#3ccf8e; --red:#ff7a7d; --violet:#a78bfa; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text);
+  font:15px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif; }
+main { max-width:1060px; margin:0 auto; padding:40px 16px 72px; }
+a { color:var(--teal); }
+.kicker { color:var(--gold); font-size:13px; letter-spacing:.08em; }
+h1 { margin:6px 0 8px; font-size:30px; line-height:1.3; }
+h2 { margin:44px 0 6px; font-size:22px; }
+h2 small { color:var(--muted); font-weight:400; font-size:14px; margin-left:6px; }
+p.lead { color:var(--muted); margin:0 0 18px; }
+.note { background:var(--card); border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:10px; padding:12px 16px; color:#d3dcea; font-size:14px; }
+.note b { color:var(--gold); }
+.layers { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:16px; }
+.layer { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.layer .n { font-size:12px; color:var(--muted); }
+.layer b { display:block; font-size:16px; margin:2px 0 4px; }
+.layer span { color:var(--muted); font-size:13.5px; }
+.layer.l1 { border-top:3px solid var(--violet); } .layer.l2 { border-top:3px solid var(--teal); }
+.layer.l3 { border-top:3px solid var(--gold); } .layer.l4 { border-top:3px solid var(--green); }
+.filters { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 12px; }
+.filters button { background:rgba(255,255,255,.04); color:var(--muted); border:1px solid var(--line); border-radius:999px;
+  padding:6px 13px; font:inherit; font-size:13.5px; cursor:pointer; }
+.filters button[aria-pressed="true"] { background:var(--gold); color:#1a1206; border-color:var(--gold); font-weight:700; }
+.list { display:grid; gap:12px; }
+.item { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.item header { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 10px; }
+.item h3 { margin:0; font-size:16.5px; }
+.tag { font-size:12px; padding:1px 8px; border-radius:999px; border:1px solid currentColor; white-space:nowrap; }
+.t-pub { color:var(--green); } .t-draft { color:var(--gold); } .t-plan { color:var(--violet); }
+.t-wp { color:var(--teal); } .t-vendor { color:#cbd5e1; } .t-borrow { color:var(--muted); }
+.who { color:var(--muted); font-size:13px; }
+.item p { margin:6px 0 0; font-size:14.5px; color:#d3dcea; }
+.item .rel { margin-top:8px; font-size:13.5px; color:var(--muted); }
+.item .rel b { color:var(--teal); font-weight:600; }
+.item .src { margin-top:6px; font-size:12.5px; }
+.tablewrap { overflow-x:auto; margin-top:12px; border:1px solid var(--line); border-radius:12px; }
+table { border-collapse:collapse; width:100%; min-width:640px; font-size:14px; }
+th, td { padding:9px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+th { background:var(--card2); color:#fff; font-weight:600; }
+tr:last-child td { border-bottom:none; }
+td.k { color:var(--gold); white-space:nowrap; }
+ul.plain { margin:10px 0 0; padding-left:20px; color:#d3dcea; }
+ul.plain li { margin:4px 0; }
+.empty { color:var(--muted); font-size:14px; display:none; }
+footer { margin-top:40px; color:var(--muted); font-size:12.5px; }
+@media (max-width:600px) { h1 { font-size:25px; } h2 { font-size:19px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">QUANTUM COMPUTING · 規格與標準</div>
+  <h1>量子電腦與周邊設備：<br>現在有哪些規格與標準在討論？</h1>
+  <p class="lead">整理目前各標準組織、產業聯盟與廠商公開的規格，以及量子機房實際借用的既有標準。重點放在供電、機房與周邊設備。</p>
+
+  <div class="note"><b>先說結論：</b>目前沒有任何一份標準完整規範「量子電腦的機房與供電」。量子專屬的標準組織還在做名詞、效能評比與架構；最接近機房需求的是 Open Compute Project（OCP）2026 年 4 月的白皮書，但它是整理各家需求的白皮書，不是規格。供電品質、磁場門檻、接地與漏電流，目前<b>沒有人定義</b>。整理日期：2026-12-07。</div>
+
+  <div class="layers">
+    <div class="layer l1"><div class="n">第 1 層</div><b>量子專屬標準組織</b><span>ISO/IEC JTC 3、CEN-CENELEC JTC 22、IEEE、ETSI。多在名詞、效能評比、架構</span></div>
+    <div class="layer l2"><div class="n">第 2 層</div><b>產業聯盟與白皮書</b><span>OCP 量子工作流。最接近機房整合，但仍是白皮書</span></div>
+    <div class="layer l3"><div class="n">第 3 層</div><b>廠商與場域規格</b><span>D-Wave 規格書、LRZ／IQM 整合經驗、場地規劃指南（多需 NDA）</span></div>
+    <div class="layer l4"><div class="n">第 4 層</div><b>借用的既有標準</b><span>資料中心、電磁相容、電壓驟降、漏電流、低溫安全</span></div>
+  </div>
+
+  <h2>逐項整理 <small>點選分類篩選</small></h2>
+  <div class="filters" role="group" aria-label="分類篩選">
+    <button type="button" data-f="all" aria-pressed="true">全部</button>
+    <button type="button" data-f="l1" aria-pressed="false">量子專屬標準</button>
+    <button type="button" data-f="l2" aria-pressed="false">產業聯盟</button>
+    <button type="button" data-f="l3" aria-pressed="false">廠商與場域規格</button>
+    <button type="button" data-f="l4" aria-pressed="false">借用的既有標準</button>
+    <button type="button" data-f="power" aria-pressed="false">與供電直接相關</button>
+  </div>
+  <p class="empty" id="empty">這個分類沒有項目。</p>
+
+  <div class="list" id="list">
+
+    <article class="item" data-c="l2 power">
+      <header><h3>OCP〈Integrating Quantum Processing Units into Data Center Infrastructure〉</h3><span class="tag t-wp">白皮書（2026-04）</span></header>
+      <div class="who">Open Compute Project 未來技術倡議（FTI）量子工作流</div>
+      <p>第一份把各家量子電腦的機房需求放在同一份文件的資料：各平台的功率、冷卻水溫與流量、振動與噪音、地板承重、冷媒補充週期。把 QPU 定位為和 AI、HPC 並列的加速器。參與者包括 NQCC、D-Wave、Dell、Diraq、Fujitsu、Infleqtion、IonQ、IQM、Maybell、ORCA、Oxford Quantum Circuits、Pasqal、Qblox、Quantum Brilliance 等。</p>
+      <ul class="plain">
+        <li>QPU 本體每台約 3–30 kW；超導系統的耗電大宗是壓縮機（每台 3–11 kW、需水冷）</li>
+        <li>多數量子設備仍是<b>實驗室規格</b>：缺少雙電源輸入與熱插拔電源，資料中心的韌性設計用不上</li>
+        <li>某些平台斷電後要 48 小時以上才能恢復</li>
+        <li>振動：離子阱 12.5 µm/s（1–200 Hz）、中性原子 50 µm/s；離子阱電場要求符合 FCC Class B</li>
+        <li>磁場只給定性的敏感度等級，<b>沒有數字門檻</b></li>
+      </ul>
+      <div class="rel"><b>和我們的關係：</b>工作流的目標是訂出機架與機房層級的機構、電氣、散熱與控制介面規格。這是目前最可能把「量子機房供電」寫成規格的地方，也是開發計畫建議加入的組織。</div>
+      <div class="src"><a href="https://www.opencompute.org/documents/integrating-qpus-into-dc-infrastructure-pdf/" target="_blank" rel="noopener">白皮書</a> · <a href="https://www.opencompute.org/projects/future-technologies-initiative/data-center-integration-of-quantum-information-infrastructure/" target="_blank" rel="noopener">工作流頁面</a> · <a href="https://www.opencompute.org/blog/what-will-it-take-to-deploy-a-quantum-computer-within-a-data-center" target="_blank" rel="noopener">OCP 部落格</a></div>
+    </article>
+
+    <article class="item" data-c="l1">
+      <header><h3>ISO/IEC JTC 3 量子技術聯合技術委員會</h3><span class="tag t-pub">運作中</span></header>
+      <div class="who">ISO 與 IEC</div>
+      <p>國際層級的量子技術標準委員會，共 8 個工作組，涵蓋名詞、感測、運算供應鏈、運算效能評比、亂數產生器、使能技術、通訊。2026 年 4 月下旬另成立聯合分委員會 JSC 3A「量子運算」，範圍是通用量子電腦的硬體與軟體，秘書處在法國 AFNOR。</p>
+      <ul class="plain">
+        <li>已出版：ISO/IEC 4879:2024 量子運算名詞</li>
+        <li>草案：IEC/ISO 63712 量子運算硬體效能評比</li>
+      </ul>
+      <div class="rel"><b>和我們的關係：</b>「使能技術」與「供應鏈」工作組與周邊設備最相關，但目前沒有看到供電或機房的項目。工作組的編號各來源不一致，引用前請以 IEC 官網為準。</div>
+      <div class="src"><a href="https://www.iso.org/committee/12010875.html" target="_blank" rel="noopener">ISO JSC 3A 頁面</a> · <a href="https://arxiv.org/abs/2603.09098" target="_blank" rel="noopener">量子硬體標準化計量回顧（arXiv:2603.09098）</a></div>
+    </article>
+
+    <article class="item" data-c="l1">
+      <header><h3>CEN-CENELEC JTC 22 量子技術</h3><span class="tag t-plan">路線圖 2.0 預計 2026 年底</span></header>
+      <div class="who">歐洲標準組織</div>
+      <p>已出版標準化路線圖 1.1，2.0 版預計 2026 年底與歐盟量子標準路線圖一起發布。2026 年工作計畫中預計進入開發的項目有：量子與高效能運算的混合整合、效能評比、硬體抽象層、高階量子程式語言、低溫固態量子運算。</p>
+      <div class="rel"><b>和我們的關係：</b>「與 HPC 混合整合」與「低溫固態量子運算」兩項最接近機房與周邊設備，值得追蹤它們的範圍是否納入供電與環境。</div>
+      <div class="src"><a href="https://qdnl.nl/news/jtc22-publishes-release-1-1-of-its-standardization-roadmap-on-quantum-technologies" target="_blank" rel="noopener">路線圖 1.1 消息</a> · <a href="https://wp2026.cencenelec.eu/sectors-list/digital-society/" target="_blank" rel="noopener">2026 工作計畫</a> · <a href="https://interoperable-europe.ec.europa.eu/collection/rolling-plan-ict-standardisation/quantum-technologies-rp-2026" target="_blank" rel="noopener">歐盟 ICT 標準化滾動計畫 2026</a></div>
+    </article>
+
+    <article class="item" data-c="l1 power">
+      <header><h3>IEEE P3329 量子運算與模擬的能源效率</h3><span class="tag t-draft">草案</span></header>
+      <div class="who">IEEE 標準協會</div>
+      <p>目標是訂出量子運算能源效率的通用指標，並把冷卻與控制電子列為主要耗電來源。各來源對標題的寫法不一致。</p>
+      <div class="rel"><b>和我們的關係：</b>量子標準中唯一直接碰到「電」的項目。如果指標把低溫系統與控制電子的耗電算進去，電源與冷卻的效率就會變成評比的一部分。</div>
+      <div class="src"><a href="https://ascet.com/resource/standardization-environmental-scan-quantum-technologies/" target="_blank" rel="noopener">ASCET 2026 標準環境掃描</a></div>
+    </article>
+
+    <article class="item" data-c="l1">
+      <header><h3>IEEE P3120 量子運算架構、P7131 效能指標與評比</h3><span class="tag t-draft">草案</span></header>
+      <div class="who">IEEE 標準協會</div>
+      <p>P3120 定義量子電腦的技術架構，包括硬體元件與錯誤更正等低階軟體。P7131 定義量子電腦硬體與軟體的效能評比方式，可單獨評估，也可和古典電腦比較。</p>
+      <div class="rel"><b>和我們的關係：</b>間接。架構標準若定義了控制電子與低溫系統的介面，會影響周邊設備的規格切分。</div>
+      <div class="src"><a href="https://ascet.com/resource/standardization-environmental-scan-quantum-technologies/" target="_blank" rel="noopener">ASCET 2026 標準環境掃描</a>（狀態以 standards.ieee.org 為準）</div>
+    </article>
+
+    <article class="item" data-c="l1">
+      <header><h3>ETSI 量子技術委員會</h3><span class="tag t-plan">狀態待確認</span></header>
+      <div class="who">歐洲電信標準協會</div>
+      <p>來源不一致：較早的資料說成立量子技術委員會仍在董事會討論；較新的資料則以已存在的委員會描述它，並說 CEN-CENELEC 路線圖 1.1 是雙方協調的基礎。</p>
+      <div class="src"><a href="https://www.sarathchandra.com/blog/standardizing-quantum-technologies-global-efforts-and-the-rise-of-etsis-quantum-committee/" target="_blank" rel="noopener">相關整理</a></div>
+    </article>
+
+    <article class="item" data-c="l3 power">
+      <header><h3>D-Wave 量子電腦系統規格書</h3><span class="tag t-vendor">廠商規格（公開）</span></header>
+      <div class="who">D-Wave</div>
+      <p>少數公開的完整場地規格。Advantage2：平均功率 12.5 kW；電源 208 V、60 Hz、60 A（國際版 230/400 V、50 Hz、32 A）；冷卻水負載 15 kW；環境磁場最大 100 µT；建築振動最大 50 µm/s；溫度變化率每 15 分鐘不超過 1 °C；機房 6.6 × 7.6 × 3.7 m。</p>
+      <div class="rel"><b>和我們的關係：</b>電源只寫了電壓、頻率與電流。電力品質、接地與 UPS 的細節在另一份《場地需求》（09-1282B），需向廠商索取。</div>
+      <div class="src"><a href="https://docs.dwavequantum.com/en/latest/_downloads/1324d7f2fc70333895b2baccc2175252/09-1313B-D_System_Specifications_for_D-Wave_Quantum_Computers.pdf" target="_blank" rel="noopener">系統規格書（PDF）</a></div>
+    </article>
+
+    <article class="item" data-c="l3 power">
+      <header><h3>LRZ／IQM 整合經驗與場地規劃指南</h3><span class="tag t-vendor">場域經驗</span></header>
+      <div class="who">德國萊布尼茲超算中心、IQM；各家場地規劃指南</div>
+      <p>LRZ 公開了把超導量子電腦整合進超算中心的經驗：冷卻中斷約 2 分鐘晶片就超過 1 K，重新降溫要 2–5 天；現場要求直流磁場低於 100 µT、交流磁場遠低於 1 µT。其他場地規劃指南大多需要簽保密協議。</p>
+      <div class="rel"><b>和我們的關係：</b>這些數字是分層 UPS 與磁場規劃的主要依據，但只是單一場域的經驗，不是標準。</div>
+      <div class="src"><a href="https://arxiv.org/abs/2509.12949" target="_blank" rel="noopener">LRZ／IQM（arXiv:2509.12949）</a> · <a href="https://postquantum.com/building-quantum-computers/quantum-computer-facility-preparation/" target="_blank" rel="noopener">設施準備指南整理</a></div>
+    </article>
+
+    <article class="item" data-c="l4">
+      <header><h3>EN 50600／ISO/IEC 22237 資料中心設施</h3><span class="tag t-borrow">借用</span></header>
+      <div class="who">CENELEC／ISO/IEC</div>
+      <p>資料中心設施的基準標準，涵蓋建築、供電、環境控制、安全與管理。量子機房會以它為底，但它完全沒有談毫開爾文低溫、次微特斯拉磁場或振動門檻。</p>
+    </article>
+
+    <article class="item" data-c="l4 power">
+      <header><h3>SEMI F47、IEC 61000-4-11 電壓驟降耐受</h3><span class="tag t-borrow">借用</span></header>
+      <div class="who">SEMI；IEC</div>
+      <p>半導體設備與一般電氣設備的電壓驟降與短時中斷測試位準。本 repo 的 QGP 量測規範草案借用其測試點，用來量電源的保持時間與驟降耐受。</p>
+    </article>
+
+    <article class="item" data-c="l4 power">
+      <header><h3>IEC 60990、IEC 60601-1、IET 漏電斷路器指引</h3><span class="tag t-borrow">借用</span></header>
+      <div class="who">IEC；英國工程技術學會（BS 7671 相關）</div>
+      <p>IEC 60990 定義觸碰電流（漏電流）的量測網路；IEC 60601-1 的醫療設備漏電流等級被借來當參考點。英國 IET 指引指出：電腦設備等的濾波器會產生常態保護地線電流，30 mA 的漏電斷路器約 22 mA 就可能跳脫，建議常態電流不超過額定的 30%。</p>
+      <div class="rel"><b>和我們的關係：</b>上百台儀器的漏電流加總，目前只能用這些一般電氣規範處理。</div>
+      <div class="src"><a href="https://electrical.theiet.org/wiring-matters/years/2022/93-november-2022/high-protective-conductor-currents-in-electrical-installations/" target="_blank" rel="noopener">IET：High Protective Conductor Currents</a> · <a href="https://electrical.theiet.org/media/1683/understanding-rcds.pdf" target="_blank" rel="noopener">IET：Understanding RCDs</a></div>
+    </article>
+
+    <article class="item" data-c="l4 power">
+      <header><h3>CISPR 16、FCC Class B 電磁相容</h3><span class="tag t-borrow">借用</span></header>
+      <div class="who">IEC CISPR；美國 FCC</div>
+      <p>CISPR 16 定義線路阻抗穩定網路與接收機設定，QGP 草案借用它的量測配置。OCP 白皮書中離子阱的設施表要求電場符合 FCC Class B。兩者都只管傳導與輻射干擾，不管直流輸出端的共模電流。</p>
+    </article>
+
+    <article class="item" data-c="l4">
+      <header><h3>低溫與氣體安全（NFPA 55、ISO 21009 等）</h3><span class="tag t-borrow">未細查</span></header>
+      <div class="who">NFPA；ISO</div>
+      <p>稀釋冷凍機與液氮補充牽涉壓力容器、窒息風險與氣體儲存。一般會援引壓縮氣體與低溫容器的規範，但沒有找到針對量子機房的專門指引。這一項本頁只列出名稱，沒有逐條核對內容。</p>
+    </article>
+
+  </div>
+
+  <h2>還沒有人定義的部分</h2>
+  <p class="lead" style="margin-bottom:0">以下項目在上述標準與白皮書中都沒有數字規範，是目前的空白。</p>
+  <div class="tablewrap">
+    <table>
+      <tr><th>項目</th><th>現況</th><th>本 repo 的對應</th></tr>
+      <tr><td class="k">供電品質</td><td>規格書只寫電壓、頻率、電流；諧波、驟降、雜訊沒有量子專屬門檻</td><td><a href="../docs/QGP量測規範草案.md">QGP 量測規範草案</a> M5、M6、M9</td></tr>
+      <tr><td class="k">磁場門檻</td><td>OCP 只給定性等級；100 µT／1 µT 只見於場域經驗與二手資料</td><td>QGP 草案 M4；<a href="power1000.html#field">動畫：磁場佈局</a></td></tr>
+      <tr><td class="k">接地與共模</td><td>沒有任何規範談直流輸出端的共模電流與經同軸屏蔽的接地迴路</td><td>QGP 草案 M1、M2；<a href="../docs/1000量子位元系統供電設計.md">1,000 位元文件</a>第 7B 節</td></tr>
+      <tr><td class="k">漏電流加總</td><td>只能用一般電氣規範（IET 指引）處理</td><td>QGP 草案 M3；<a href="power1000.html#ground">動畫：接地與共模</a></td></tr>
+      <tr><td class="k">設備韌性</td><td>OCP 指出多數設備缺雙電源與熱插拔，但沒有訂要求</td><td><a href="../docs/我們量子供電產品開發計畫.md">開發計畫</a>甲類整合項目</td></tr>
+      <tr><td class="k">冷卻鏈備援</td><td>只有場域經驗（LRZ：2 分鐘換 2–5 天）</td><td><a href="power1000.html#outage">動畫：斷電時間軸</a></td></tr>
+    </table>
+  </div>
+
+  <h2>對我們的意義</h2>
+  <ul class="plain">
+    <li><b>最值得參與的是 OCP 量子工作流。</b>它明確要訂機架與機房層級的電氣介面規格，而且參與者以量子廠商與資料中心業者為主，電源廠的聲音很少。</li>
+    <li><b>值得追蹤的是 IEEE P3329 與 CEN-CENELEC 的「與 HPC 混合整合」。</b>前者可能把低溫與電子的耗電納入效率指標，後者可能把機房整合寫進歐洲標準。</li>
+    <li><b>ISO/IEC JTC 3 目前離供電最遠</b>，以掌握名詞與效能評比的走向為主。</li>
+    <li><b>空白處要靠量測數據說話。</b>上表的空白目前沒有人有數據；QGP 量測規範的價值在於讓提案有可重複的量法。</li>
+  </ul>
+
+  <h2>使用這份整理時請注意</h2>
+  <ul class="plain">
+    <li>標準組織的狀態變化快；本頁的「草案」「規劃中」以 2026 年公開資料為準，引用前請到各組織官網確認。</li>
+    <li>JTC 3 工作組的編號在不同來源不一致；ETSI 量子委員會的成立狀態也有兩種說法。</li>
+    <li>IEEE 各項目的狀態來自第三方整理，沒有逐項核對 IEEE 官網。</li>
+    <li>低溫與氣體安全規範只列名稱，沒有核對內容。</li>
+  </ul>
+
+  <footer>相關頁面：<a href="power1000.html">1,000 位元供電設計動畫</a> · <a href="qc-ops.html">機房系統管理平台</a> · <a href="../site/index.html">動畫總覽</a>。書面資料：<a href="../docs/CPU-GPU-QPU算力群配置與電力挑戰.md">CPU-GPU-QPU 算力群配置與電力挑戰</a>（OCP 白皮書數字的詳細整理）。</footer>
+</main>
+<script>
+(function () {
+  var btns = document.querySelectorAll('.filters button');
+  var items = document.querySelectorAll('#list .item');
+  var empty = document.getElementById('empty');
+  function apply(f) {
+    var shown = 0;
+    items.forEach(function (it) {
+      var ok = f === 'all' || (' ' + it.getAttribute('data-c') + ' ').indexOf(' ' + f + ' ') >= 0;
+      it.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    empty.style.display = shown ? 'none' : 'block';
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-f') === f ? 'true' : 'false'); });
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-f')); }); });
+})();
+</script>
+</body>
+</html>
